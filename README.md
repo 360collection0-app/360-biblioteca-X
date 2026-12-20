@@ -84,9 +84,6 @@ fortalecer o projeto, qualquer valor via Pix é bem-vindo:
 Também tem um botão de apoio dentro do app, em Ajuda/Configurações.
 Nenhuma função fica bloqueada para quem não apoiar.
 
-Quem apoiar terá acesso às atualizações beta do Coleção 360 antes do
-lançamento público, para testar as novidades em primeira mão.
-
 ## Suporte e ideias
 
 Achou um bug ou teve uma ideia? Abra uma
