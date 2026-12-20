@@ -1,2 +1,117 @@
-# 360-biblioteca-X
-Organize sua coleção de jogos de Xbox 360 no celular: 7.500+ jogos no catálogo, capas automáticas, recomendações, sinopses e pacote de capas pra Aurora. Grátis, sem login, Android 9+.
+# Coleção 360
+
+Organize sua coleção de jogos de Xbox 360 no celular, com capas,
+recomendações, sinopses e ajuda para quem usa Aurora.
+
+**Versão atual: 1.5** (6,9 MB, Android 9 ou mais novo)
+
+## O que é
+
+O **Coleção 360** é um aplicativo Android gratuito para organizar os
+jogos de Xbox 360 que você tem, está jogando, já zerou ou quer ter. Ele
+foi feito pensando em quem curte o 360 até hoje, inclusive quem usa a
+dashboard Aurora e vive esbarrando em jogo sem capa.
+
+Sem cadastro, sem login obrigatório e sem servidor: **sua coleção fica
+salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
+
+## O que ele faz
+
+- **Catálogo com 7.527 jogos** de Xbox 360 (incluindo XBLA, indie,
+  clássicos e ports/homebrew), com busca que corrige erro de digitação:
+  pode escrever "assasins creed" que ele entende
+- **Capas automáticas**, do jeito que a Aurora faz, com cache para
+  funcionar offline depois da primeira vez
+- **Pacote para Aurora**: jogo sem capa no console? Baixe o pacote
+  pronto no celular, copie para o pendrive e importe na Aurora. Dá para
+  fazer de vários jogos de uma vez
+- **Recomendações de acordo com sua coleção**, variadas e sem repetir
+  franquia, incluindo uma parte de "diferente pra variar", com joias
+  escondidas fora do óbvio
+- **Sinopses em português** para mais de 1.500 jogos, já dentro do app,
+  contando a história e a jogabilidade; o restante é buscado na hora,
+  com cache
+- **Conta Xbox opcional, com sincronização automática**: conecte sua
+  conta e os jogos que você já jogou entram sozinhos na coleção, com
+  avatar e gamerscore no app, sem precisar tocar em botão
+- **Começo guiado** para quem abre o app pela primeira vez: conectar a
+  conta, montar a coleção ou resolver capa na Aurora, em poucos toques
+- **"O que jogar hoje?"**: sorteio para atacar o backlog
+- Conquistas estilo gamerscore, estatísticas, temas inspirados nas eras
+  da dashboard, sons de interface e backup da coleção para trocar de
+  celular
+- **Modo simples** por padrão: abre limpo e direto, sem despejar
+  informação. Quem quiser tudo na tela liga o modo completo nas
+  configurações
+
+## Como instalar
+
+Baixe o APK mais recente na
+[página de download do app](https://muse.ai/s/colecao-360-baixar-o-app-xvxj6xtxkx00hdq7/YZAYiVWP6_cq2k0IOC88KCNP2tRNUHhGWfTcHiUq0DI)
+ou na página de [**Releases**](../../releases) deste repositório, quando
+houver uma versão publicada aqui.
+
+1. Abra o arquivo no celular (Android 9 ou mais novo)
+2. O Android vai pedir permissão para instalar de fora da Play Store:
+   é normal para APK compartilhado direto, é só permitir
+3. Se aparecer a tela do **Google Play Protect** dizendo que o app
+   "ainda não foi analisado", toque em **"Instalar sem análise"** (ou em
+   "Verificar app", se preferir que o Google escaneie antes). Isso
+   acontece com qualquer app novo fora da loja, não é sinal de vírus
+
+Atualizações instalam por cima da versão anterior e **não apagam sua
+coleção**.
+
+## Privacidade
+
+- Sua coleção, notas e configurações ficam **só no seu aparelho**
+- Não há cadastro nem servidor nosso coletando seus dados
+- A conexão com a conta Xbox é **opcional** e usa uma chave pessoal que
+  você gera no [OpenXBL](https://xbl.io) e cola no app. A chave fica só
+  no seu celular, nunca entra no backup exportado, e pode ser revogada
+  a qualquer momento no site. **O app nunca pede a senha da sua conta
+  Microsoft**
+- A única permissão do app é acesso à internet (para baixar capas,
+  sinopses e sincronizar a conta, se você conectar)
+
+## Apoio
+
+O app é gratuito e vai continuar sendo. Se ele te ajudou e você quiser
+fortalecer o projeto, qualquer valor via Pix é bem-vindo:
+
+**Chave Pix:** `3558592a-f37e-4af5-b19a-79a5c0443a5f`
+
+Também tem um botão de apoio dentro do app, em Ajuda/Configurações.
+Nenhuma função fica bloqueada para quem não apoiar.
+
+## Suporte e ideias
+
+Achou um bug ou teve uma ideia? Abra uma
+[**Issue**](../../issues/new/choose) aqui no repositório: tem modelos
+prontos para facilitar. Se for bug, conte o modelo do celular, a versão
+do Android e a versão do app, que ajuda demais.
+
+O histórico de versões está no [CHANGELOG](CHANGELOG.md).
+
+## Créditos e fontes
+
+Este é um projeto de fã, feito pela comunidade e para a comunidade:
+
+- **Capas**: [XboxUnity](https://xboxunity.net), a mesma fonte que a
+  Aurora usa, baixadas sob demanda
+- **Dados dos jogos**: base pública x360db e
+  [Wikidata](https://www.wikidata.org) (CC0)
+- **Sinopses**: [Wikipédia](https://pt.wikipedia.org) (CC BY-SA), com
+  crédito exibido no app
+- **Conta Xbox**: [OpenXBL](https://xbl.io), serviço não-oficial de
+  dados da Xbox Live
+
+## Aviso
+
+O Coleção 360 é um aplicativo **não-oficial**, feito por fã. Não tem
+ligação com a Microsoft, com o Xbox ou com as produtoras dos jogos
+citados. Ele é apenas um organizador de coleção: não baixa jogos nem
+atualizações de título (TU), e não oferece links de download de jogos.
+
+Xbox e Xbox 360 são marcas da Microsoft. Todos os nomes de jogos e
+capas pertencem aos seus respectivos donos.

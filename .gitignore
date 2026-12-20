@@ -1,0 +1,21 @@
+# NUNCA subir a chave de assinatura nem senhas
+keystore.jks
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+
+# Build do Android
+build/
+*.apk
+*.aab
+*.idsig
+.gradle/
+local.properties
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
