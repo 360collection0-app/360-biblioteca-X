@@ -179,7 +179,7 @@ const st = A.getState();
 
   // ---- sem repeticoes ----
   check("navegacao unica (sem Ajuda na barra inferior)",
-    !A.NAV_VIEWS.some(v => v[0] === "ajuda") && A.NAV_VIEWS.length === 5);
+    !A.NAV_VIEWS.some(v => v[0] === "ajuda") && A.NAV_VIEWS.length === 6);
   check("sem abas no topo do HTML", !html.includes('id="topTabs"'));
   check("ajuda acessivel pelo ? e por Config",
     html.includes('id="helpBtn"') && A.viewConfig().includes('data-go2="ajuda"'));

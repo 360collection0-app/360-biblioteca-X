@@ -169,7 +169,7 @@ const cfg = A.viewConfig();
 check("config tem fundo/sons/moldura/offline",
   /Fundo do app/.test(cfg) && /Sons da interface/.test(cfg) &&
   /Moldura do avatar/.test(cfg) && /Capas offline/.test(cfg) &&
-  /versão 1\.5/.test(cfg));
+  /versão 1\.6/.test(cfg));
 check("backup nao vaza chave OpenXBL",
   !A.backupText().includes("CHAVE-SECRETA"));
 check("temas de fundo definidos", A.BG_THEMES.length >= 8);

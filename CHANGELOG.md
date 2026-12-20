@@ -3,6 +3,32 @@
 Todas as versões instalam por cima da anterior sem apagar sua coleção.
 Android 9 ou mais novo.
 
+## v1.6 — agora com PS2
+
+- **Aba de PS2**: catálogo com 4.757 jogos, busca que entende erro de
+  digitação e coleção própria (tenho, jogando, zerado, quero), separada
+  da coleção de Xbox 360. Na aba do PS2 o app muda para azul e preto, no
+  clima PlayStation; no Xbox continua verde
+- **Aba Descobrir no PS2**: clássicos, joias escondidas, RPG, terror,
+  corrida, luta e mais, para montar a coleção rápido
+- **Capas e fundos de ports para Aurora**: Gorilla Tag, Hollow Knight,
+  God of War: Ghost of Sparta, Street Chaves II, Pokémon Stadium e
+  Stardew Valley, com capa e fundo prontos para baixar
+- **Imagem da coleção**: gera uma imagem com seus jogos para
+  compartilhar no grupo ou no Instagram
+- **Roleta do que jogar**: agora sorteia também os jogos de PS2 que você
+  ainda não zerou
+- **Versão para PC**: abre direto no navegador, sem instalar nada, em
+  [360collection0-app.github.io/360-biblioteca-X/pc/](https://360collection0-app.github.io/360-biblioteca-X/pc/)
+- **App menor**: cerca de 79 MB (a v1.5.1 tinha cerca de 84 MB), porque
+  as capas foram comprimidas sem perder qualidade visível
+
+## v1.5.1 — capas dentro do app
+
+- As capas de 6.448 jogos de Xbox 360 passaram a vir dentro do
+  aplicativo e aparecem na hora, sem esperar baixar, inclusive sem
+  internet. O tamanho do app subiu para cerca de 84 MB por causa disso
+
 ## v1.5 — sinopses e sincronização automática
 
 - **Sinopses melhores**: 1.622 jogos com sinopse dentro do app, 1.515

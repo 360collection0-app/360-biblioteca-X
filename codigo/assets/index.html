@@ -234,6 +234,15 @@ body.skin-claro .bulk-tag{background:#dff0d2;color:#2e5c14}
 body.skin-claro .bulk-tag.warn{background:#f7ecc4;color:#6e5510}
 body.skin-claro .bulk-tag.bad{background:#f6d9d9;color:#7c2323}
 .sharebtns{display:flex;margin:12px -4px 0}
+.badge.ps2{background:#1f6fb2;color:#fff}
+.portcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px}
+.portcard img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+.portcard .pb{padding:12px}
+.portcard .pt{font-weight:800;font-size:17px;margin:0 0 8px}
+.portcard .btnrow{display:flex;gap:8px}.portcard .btnrow .btn{flex:1;margin:0;padding:11px 6px;font-size:14px}
+.seg2{display:flex;background:var(--input);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 14px}
+.seg2 button{flex:1;background:transparent;color:var(--muted);font-weight:700;padding:9px 4px;border-radius:999px;font-size:14px}
+.seg2 button.active{background:var(--accent);color:#10200a}
 .sharebtns .btn{margin:0 4px;padding:12px 8px;font-size:14px}
 .explore-filters{display:flex;margin:0 -4px}
 .explore-filters select{margin:0 4px;flex:1;min-width:0}
@@ -363,6 +372,27 @@ border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;margin:0 6px
 .ach-row:not(.done) .ach-ic img{filter:grayscale(1);opacity:.45}
 .cacheprog{height:12px;background:var(--input);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}
 .cacheprog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .25s}
+
+/* ===== v1.6: tema por console — PS2 azul/preto, Xbox verde ===== */
+body{transition:background-color .25s}
+body.console-ps2{--accent:#1e90e8;--accent2:#0057b8;--bg:#04060c;--bg2:#090f1d;
+--card:#0e1626;--card2:#14213a;--text:#f2f7ff;--muted:#9db4d4;--line:#21365c;
+--input:#070d1a;--topbar:linear-gradient(180deg,#0a1a38,#04060c);--nav:#04060c}
+body.console-ps2 .topbar{border-bottom-color:#1e90e8}
+body.console-ps2 .avatar{color:#fff;background:radial-gradient(circle at 35% 30%,#7cc4ff,#1e90e8 55%,#003791)}
+body.console-ps2 .btn,body.console-ps2 .addbtn,body.console-ps2 .chip.active,
+body.console-ps2 .seg button.active,body.console-ps2 .seg2 button.active,
+body.console-ps2 .statusgrid button.on,body.console-ps2 .mini.on,
+body.console-ps2 .fab,body.console-ps2 .xstep.on .xnum{color:#fff}
+body.console-ps2 .badge{background:#12325c;color:#a9d6ff}
+body.console-ps2 .badge.ps2{background:#0070d1;color:#fff}
+body.console-ps2 .row .reason{color:#a9d6ff}
+body.console-ps2 .hero{background:linear-gradient(120deg,#0057b8,#0a1a38 62%,#04060c)}
+body.console-ps2 .tile.green{background:linear-gradient(135deg,#1e90e8,#003791)}
+.ps2addmini{display:block;width:100%;margin-top:7px;background:var(--accent);color:#fff;
+font-weight:900;font-size:13px;padding:8px 4px;border-radius:9px}
+body:not(.console-ps2) .ps2addmini{color:#fff;background:#0070d1}
+.ps2addmini.done{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -370,7 +400,7 @@ border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;margin:0 6px
   <div class="toprow">
     <span class="avatar-wrap"><div class="avatar" id="avatar">G</div><img class="avatar-frame" id="avatarFrame" alt="" style="display:none"></span>
     <div class="hello"><div class="hi" id="greeting">Olá</div><div class="name" id="helloName">Jogador</div><div class="subline" id="helloSub"></div></div>
-    <div class="logo360">Coleção <span>360</span></div>
+    <div class="logo360" id="logo360">Coleção <span>360</span></div>
     <button class="helpbtn" id="helpBtn" title="Dúvidas e suporte" aria-label="Dúvidas e suporte">?</button>
   </div>
 </header>
@@ -408,11 +438,11 @@ var LS_KEY="colecao360_v1";
 var state={games:[],settings:{name:"",accent:"#7ac142",accent2:"#4c8a1d",view:"grid",sort:"nome",covers:true,
   skin:"classico",fontSize:"normal",bgTheme:"padrao",customBg:false,customBgTitle:"",sound:true,avatarFrame:"nenhuma",mode:"simples",
   xboxAutoSync:true,xboxImportStatus:"tenho"},
-  dismissed:[],coverCache:{},coverAlt:{},coverFail:{},achSeen:null,synCache:{},synCacheV:2,xbox:null,coverFix:0,onboarded:false};
+  dismissed:[],coverCache:{},coverAlt:{},coverFail:{},achSeen:null,synCache:{},synCacheV:2,xbox:null,coverFix:0,onboarded:false,ps2Games:[]};
 var OWNED={},stateVersion=0;
 function rebuildOwned(){OWNED={};state.games.forEach(function(g){OWNED[normKey(g.title)]=g})}
 function load(){try{var raw=localStorage.getItem(LS_KEY);if(raw){var d=JSON.parse(raw);
-  state.games=d.games||[];state.dismissed=d.dismissed||[];state.coverCache=d.coverCache||{};
+  state.games=d.games||[];state.ps2Games=d.ps2Games||[];state.dismissed=d.dismissed||[];state.coverCache=d.coverCache||{};
   state.coverAlt=d.coverAlt||{};
   state.coverFail=d.coverFail||{};state.achSeen=(d.achSeen===undefined?null:d.achSeen);
   /* v1.5: sinopses antigas em cache eram curtas/em ingles; comeca limpo */
@@ -536,11 +566,13 @@ function coverHTML(item,size){
   var tid=item.tid||"",alt=(tid&&state.coverAlt[tid])||"";
   var cid=alt||state.coverCache[tid]||item.cid||""; /* capa alternativa escolhida vence a embutida */
   var custom=item.customCover||"";
+  var ps2c=item.ps2Cover||"",ps2slug=item.platform==="ps2"?ps2Slug(item.title):"";
   return '<div class="cover '+size+'" data-tid="'+esc(tid)+'" data-cid="'+esc(cid)+
+    '" data-ps2cover="'+esc(ps2c)+'" data-ps2slug="'+esc(ps2slug)+'" data-platform="'+esc(item.platform||"")+
     '" data-alt="'+(alt?1:0)+
     '" data-csize="'+(size==="lg"?"medium":"small")+
     '" data-flags="'+(item.flags||0)+'" data-custom="'+(custom?1:0)+'">'+
-    '<div class="gen" style="background:'+bg+'"><div class="stripe">COLEÇÃO 360</div>'+
+     '<div class="gen" style="background:'+bg+'"><div class="stripe">'+(item.platform==="ps2"?"PLAYSTATION 2":"COLEÇÃO 360")+'</div>'+
     '<div><div class="gt">'+esc(item.title)+'</div>'+(meta?'<div class="gm">'+esc(meta)+'</div>':"")+
     '</div></div>'+(custom?'<img class="loaded" src="'+custom+'" alt="">':"")+'</div>'}
 var coverQueue=[],coverActive=0,coverObserver=null,coverPending={},imgFailAt={};
@@ -581,6 +613,15 @@ function tryFallback(el){
   if(tid&&(flags&4))setCoverImg(el,x360CoverURL(tid),false)}
 function loadCover(el){
   if(el.getAttribute("data-custom")==="1")return;
+  if(el.getAttribute("data-platform")==="ps2"){
+    if(!state.settings.covers)return;
+    var slug=el.getAttribute("data-ps2slug"),file=el.getAttribute("data-ps2cover");
+    var remote=window.PS2_COVER_BASE?window.PS2_COVER_BASE+encodeURIComponent(file)+".png":"";
+    var img=document.createElement("img");img.decoding="async";img.alt="";
+    img.onload=function(){img.classList.add("loaded")};
+    img.onerror=function(){if(img.parentNode)img.parentNode.removeChild(img);
+      if(remote)setCoverImg(el,remote,false)};
+    img.src="ps2covers/"+slug+".webp";el.appendChild(img);return}
   var tid=el.getAttribute("data-tid");
   /* v1.5.1: capa embutida no APK aparece na hora, sem rede. So vai pra
      internet quem nao tem capa embutida ou escolheu capa alternativa. */
@@ -1487,7 +1528,7 @@ function shareAppText(){
     "capas e fundos pra baixar, pacote de capas pronto pra Aurora, sinopses em português, "+
     "recomendações e joias escondidas pra descobrir.\n"+
     "Do Android 9 em diante, sem login: sua coleção fica salva no seu aparelho.\n"+
-    "Pra instalar: baixe o APK (versão 1.5.1, cerca de 84 MB, já com as capas dentro) e abra o arquivo. "+
+    "Pra instalar: baixe o APK (versão 1.6, cerca de 85 MB, já com as capas dentro) e abra o arquivo. "+
     "O Android pode mostrar um aviso do Play Protect porque o app é fora da Play Store — "+
     "é só tocar em \"Instalar sem análise\" pra continuar."}
 function openExternal(url){
@@ -1683,7 +1724,8 @@ function bulkAnalyze(names){
     return{orig:name,status:m.status,options:m.options,chosen:m.chosen}})}
 /* sorteio "o que jogar hoje" */
 function rouletteCandidates(genre){
-  return state.games.filter(function(g){
+  var all=state.games.concat(state.ps2Games||[]);
+  return all.filter(function(g){
     return (g.status==="tenho"||g.status==="jogando")&&(!genre||g.genre===genre)})}
 function rouletteWeight(g){
   var w=10;
@@ -2347,8 +2389,388 @@ function bindXboxDetail(root,item,reopen){
         :"Não achei conquistas desse jogo na conta.");
       if(reopen)reopen()})}})(btns[i])}
 
+
+/* ============ v1.6: PS2, ports, imagem da colecao ============ */
+function ps2Slug(title){
+  return norm(title).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+var PS2CAT=null,PS2_BY_KEY={},ps2Loading=false;
+var PS2_POPULAR=["Grand Theft Auto: San Andreas","God of War","God of War II",
+"Gran Turismo 4","Final Fantasy X","Metal Gear Solid 3: Snake Eater",
+"Shadow of the Colossus","Resident Evil 4","Kingdom Hearts","Kingdom Hearts II",
+"Grand Theft Auto: Vice City","Devil May Cry","Tekken 5","Silent Hill 2",
+"Dragon Ball Z: Budokai Tenkaichi 3","Need for Speed: Most Wanted",
+"Guitar Hero III: Legends of Rock","Winning Eleven - Pro Evolution Soccer 2007","Bully",
+"Black","Crash Bandicoot: The Wrath of Cortex","Ratchet & Clank: Up Your Arsenal",
+"Jak and Daxter: The Precursor Legacy","Sly Cooper and the Thievius Raccoonus",
+"Prince of Persia: The Sands of Time","Onimusha: Warlords","ICO",
+"Final Fantasy XII","Persona 4","Ookami"];
+
+/* Descoberta PS2: fileiras curadas (titulos conferidos no catalogo) */
+var PS2_ROWS=[
+["Clássicos que todo mundo conhece","Os obrigatórios do PS2",
+["Grand Theft Auto: San Andreas","God of War","God of War II","Shadow of the Colossus","Gran Turismo 4","Metal Gear Solid 3: Snake Eater","Resident Evil 4","Final Fantasy X","Kingdom Hearts","Devil May Cry","Tekken 5","Bully"]],
+["Joias escondidas","Pouca gente jogou, quem jogou não esquece",
+["Haunting Ground","Rule of Rose","Gregory Horror Show","Raw Danger!","Steambot Chronicles","Global Defence Force","Chulip","Michigan: Report from Hell","Kuon","Echo Night: Beyond","Stretch Panic","Mad Maestro!","Sky Odyssey","Life Line","Under the Skin","Graffiti Kingdom"]],
+["RPG pra perder o fim de semana","História longa e mundo grande",
+["Final Fantasy XII","Persona 4","Persona 3","Dragon Quest VIII: Journey of the Cursed King","Kingdom Hearts II","Dark Cloud 2","Rogue Galaxy","Shadow Hearts: Covenant","Suikoden III","Wild Arms 3","Xenosaga Episode I: Der Wille zur Macht","Disgaea: Hour of Darkness","Tales of the Abyss","Valkyrie Profile 2: Silmeria","Odin Sphere","Shin Megami Tensei: Nocturne"]],
+["Terror de apagar a luz","Pra jogar de fone, no escuro",
+["Silent Hill 2","Silent Hill 3","Fatal Frame","Fatal Frame II: Crimson Butterfly","Fatal Frame III: The Tormented","Clock Tower 3","Siren","Resident Evil Code: Veronica X","Resident Evil Outbreak","Galerians: Ash","Extermination","Ghosthunter","Primal","The Suffering"]],
+["Corrida e velocidade","Do simulador ao arcade maluco",
+["Gran Turismo 3: A-Spec","Need for Speed: Most Wanted","Need for Speed: Underground 2","Burnout 3: Takedown","Midnight Club 3: DUB Edition","Tokyo Xtreme Racer 3","Ridge Racer V","Wipeout Fusion","OutRun 2006: Coast 2 Coast","FlatOut 2","Test Drive Unlimited","Auto Modellista","SSX 3","Tony Hawk's Pro Skater 3"]],
+["Luta pra chamar o amigo","Versus no mesmo sofá",
+["Tekken Tag Tournament","SoulCalibur II","SoulCalibur III","Virtua Fighter 4","Mortal Kombat: Deception","Dragon Ball Z: Budokai Tenkaichi 3","Naruto: Ultimate Ninja 3","Guilty Gear X2","Capcom vs. SNK 2: Mark of the Millennium 2001","Street Fighter Alpha Anthology","War of the Monsters","The Bouncer"]],
+["Plataforma e aventura","Colorido, leve e viciante",
+["Ratchet & Clank: Up Your Arsenal","Jak and Daxter: The Precursor Legacy","Jak II","Sly Cooper and the Thievius Raccoonus","Sly 2: Band of Thieves","Crash Bandicoot: The Wrath of Cortex","Klonoa 2: Lunatea's Veil","Ape Escape 2","Rayman 3: Hoodlum Havoc","Psychonauts","Beyond Good & Evil","ICO","Ookami","Katamari Damacy","We Love Katamari"]],
+["Tiro e ação","Pipoco do começo ao fim",
+["Black","Killzone","SOCOM: U.S. Navy SEALs","TimeSplitters: Future Perfect","Timesplitters 2","Red Faction","Darkwatch","Cold Winter","Urban Chaos: Riot Response","Freedom Fighters","Mercenaries","Psi-Ops: The Mindgate Conspiracy","Second Sight","Max Payne","Manhunt","The Warriors"]],
+["Mundo aberto e crime","Cidade grande, liberdade total",
+["Grand Theft Auto: Vice City","Grand Theft Auto III","Yakuza","Yakuza 2","True Crime: Streets of LA","The Getaway","Driver - Parallel Lines","Hitman: Blood Money","Tom Clancy's Splinter Cell","Metal Gear Solid 2: Sons of Liberty","Destroy All Humans!","Spider-Man 2"]],
+["Esporte, música e festa","Pra jogar com a galera",
+["Winning Eleven - Pro Evolution Soccer 2007","Pro Evolution Soccer 6","FIFA Soccer 07","NBA Street Vol. 2","SSX Tricky","Guitar Hero II","Guitar Hero III: Legends of Rock","Rock Band","Amplitude","Frequency","Rez","Gitaroo Man","PaRappa the Rapper 2","Worms 3D","Super Monkey Ball Deluxe","Mister Mosquito"]],
+["Espada, samurai e fantasia","Ação com clima de filme",
+["Onimusha: Warlords","Prince of Persia: The Sands of Time","Tenchu: Wrath of Heaven","Shinobi","Genji: Dawn of the Samurai","Way of the Samurai","Blood Will Tell","Rygar: The Legendary Adventure","Maximo: Ghosts to Glory","Drakan: The Ancients' Gates","Baldur's Gate: Dark Alliance","Champions of Norrath","Zone of the Enders: The 2nd Runner","Armored Core 3","Ace Combat 5: The Unsung War","Twisted Metal: Black"]]];
+var PS2_GENRE_COUNTS={};
+function ensurePS2(done){
+  if(PS2CAT){if(done)done();return}
+  if(ps2Loading)return;
+  ps2Loading=true;
+  var sc=document.createElement("script");sc.src="ps2.js";
+  sc.onload=function(){ps2Loading=false;buildPS2();if(done)done();
+    if(currentView==="ps2")render()};
+  sc.onerror=function(){ps2Loading=false;toast("Não consegui abrir o catálogo de PS2.")};
+  document.head.appendChild(sc)}
+function buildPS2(){
+  var raw=window.PS2_CATALOG||[],genres=window.GENRES||[];
+  PS2CAT=[];PS2_BY_KEY={};PS2_GENRE_COUNTS={};
+  for(var i=0;i<raw.length;i++){var r=raw[i];
+    var c={idx:i,title:r[0],genre:genres[r[1]]||"",year:r[2]||0,
+      ps2Cover:r[3]||(r[0]+" (USA)"),platform:"ps2",
+      n:norm(r[0]),k:normKey(r[0])};
+    c.tokens=c.n.split(" ");
+    PS2CAT.push(c);if(!PS2_BY_KEY[c.k])PS2_BY_KEY[c.k]=c;
+    if(c.genre)PS2_GENRE_COUNTS[c.genre]=(PS2_GENRE_COUNTS[c.genre]||0)+1}}
+function ps2InCollection(title){
+  var k=normKey(title),out=null;
+  (state.ps2Games||[]).forEach(function(g){if(normKey(g.title)===k)out=g});
+  return out}
+function searchPS2(query,limit){
+  if(!PS2CAT)return[];
+  var q=norm(query);if(q.length<2)return[];
+  var qt=q.split(" "),out=[];
+  for(var i=0;i<PS2CAT.length;i++){
+    var sc=scoreMatch(q,qt,PS2CAT[i]);
+    if(sc>40)out.push({c:PS2CAT[i],s:sc})}
+  out.sort(function(a,b){return b.s-a.s||(a.c.title<b.c.title?-1:1)});
+  return out.slice(0,limit||24).map(function(x){return x.c})}
+function ps2Stats(){
+  var s={total:(state.ps2Games||[]).length,tenho:0,jogando:0,zerado:0,quero:0};
+  (state.ps2Games||[]).forEach(function(g){if(s[g.status]!==undefined)s[g.status]++});
+  return s}
+function addPS2(c,status){
+  var existing=ps2InCollection(c.title);
+  if(existing){toast('"'+existing.title+'" já está na sua coleção de PS2.');return existing}
+  var g={id:uid(),title:c.title,genre:c.genre||"",year:c.year||0,format:"fisico",
+    status:status||"tenho",rating:0,notes:"",platform:"ps2",
+    ps2Cover:c.ps2Cover||"",addedAt:Date.now(),updatedAt:Date.now()};
+  state.ps2Games.unshift(g);save();playSfx("confirm");
+  toast('"'+g.title+'" entrou na coleção de PS2 como '+statusLabel(g.status)+".",
+    "Desfazer",function(){state.ps2Games=state.ps2Games.filter(function(x){return x.id!==g.id});
+      save();render()});
+  render();return g}
+function ps2Row(c){
+  var owned=ps2InCollection(c.title);
+  return '<div class="row"><div data-ps2-cat="'+esc(c.k)+'">'+coverHTML(c,"sm")+'</div>'+
+    '<div class="info" data-ps2-cat="'+esc(c.k)+'"><div class="t">'+esc(c.title)+'</div>'+
+    '<div class="m">'+esc([c.genre,c.year||""].filter(Boolean).join(" • ")||"PlayStation 2")+'</div>'+
+    (owned?'<div class="m">Na sua coleção: '+statusLabel(owned.status)+'</div>':"")+'</div>'+
+    (owned?'<button class="addbtn done" data-ps2-id="'+owned.id+'">✓</button>'
+      :'<button class="addbtn" data-ps2-add="'+esc(c.k)+'" title="Adicionar">+</button>')+'</div>'}
+function ps2Card(g){
+  return '<div class="gcard"><div class="inner" data-ps2-id="'+g.id+'">'+coverHTML(g,"md")+
+    '<div class="t">'+esc(g.title)+'</div><div class="m">'+
+    esc([g.genre,g.year||""].filter(Boolean).join(" • ")||"PlayStation 2")+'</div>'+
+    (g.rating?starsHTML(g.rating):"")+
+    '<span class="badge '+g.status+'">'+statusLabel(g.status)+'</span>'+
+    '<span class="badge ps2">PS2</span></div></div>'}
+function viewPS2(){
+  if(!PS2CAT){ensurePS2();
+    return '<h2 class="sec" style="margin-top:0">PlayStation 2</h2>'+
+    '<p class="sub">Abrindo o catálogo de PS2...</p>'}
+  var s=ps2Stats();
+  if(!ui.ps2Tab)ui.ps2Tab=s.total?"colecao":"descobrir";
+  var html='<h2 class="sec" style="margin-top:0">PlayStation 2</h2>'+
+    '<p class="sub">Sua coleção de PS2, separada da do 360. Catálogo com '+
+    PS2CAT.length.toLocaleString("pt-BR")+' jogos — busca pode errar a escrita.</p>'+
+    '<div class="seg2"><button data-ps2tab="colecao" class="'+
+    (ui.ps2Tab==="colecao"?"active":"")+'">Minha coleção ('+s.total+')</button>'+
+    '<button data-ps2tab="descobrir" class="'+
+    (ui.ps2Tab==="descobrir"?"active":"")+'">Descobrir</button>'+
+    '<button data-ps2tab="buscar" class="'+
+    (ui.ps2Tab==="buscar"?"active":"")+'">Buscar</button></div>';
+  if(ui.ps2Tab==="descobrir"){html+=ps2DiscoverHTML();return html}
+  if(ui.ps2Tab==="buscar"){
+    html+='<div class="searchwrap"><span class="icon">⌕</span>'+
+      '<input id="ps2Search" type="search" placeholder="Ex.: god of war, gta san andreas, final fantasy..." value="'+
+      esc(ui.ps2Query)+'" autocomplete="off"></div><div id="ps2Out">'+ps2SearchHTML()+'</div>';
+    return html}
+  var chips=[["todos","Todos ("+s.total+")"],["tenho","Tenho ("+s.tenho+")"],
+    ["jogando","Jogando ("+s.jogando+")"],["zerado","Zerado ("+s.zerado+")"],
+    ["quero","Quero ("+s.quero+")"]];
+  html+='<div class="chips">'+chips.map(function(c){
+    return '<button class="chip'+(ui.ps2Filter===c[0]?" active":"")+
+      '" data-ps2chip="'+c[0]+'">'+c[1]+'</button>'}).join("")+"</div>";
+  var list=(state.ps2Games||[]).slice();
+  if(ui.ps2Filter!=="todos")list=list.filter(function(g){return g.status===ui.ps2Filter});
+  list.sort(function(a,b){return a.title.localeCompare(b.title)});
+  if(!s.total){
+    html+='<div class="empty"><div class="em">▣</div><h3>Nenhum jogo de PS2 ainda</h3>'+
+      '<p>Toque em “Descobrir” pra ver clássicos, joias escondidas e jogos por gênero — ou busque pelo nome.</p></div>'+
+      ps2RowsHTML(3);
+    return html}
+  html+='<div class="countline">'+list.length+(list.length===1?" jogo":" jogos")+"</div>";
+  if(!list.length)html+='<div class="empty"><h3>Nada por aqui</h3><p>Tente outro filtro.</p></div>';
+  else{
+    var shown=list.slice(0,ui.ps2Limit);
+    html+='<div class="grid">'+shown.map(ps2Card).join("")+"</div>";
+    if(list.length>shown.length)
+      html+='<button class="btn secondary morebtn" id="ps2More">Mostrar mais ('+
+        (list.length-shown.length)+' restantes)</button>'}
+  return html}
+
+function ps2HCard(c){
+  var owned=ps2InCollection(c.title);
+  return '<div class="hcard" data-ps2-cat="'+esc(c.k)+'">'+coverHTML(c,"md")+
+    '<div class="t">'+esc(c.title)+'</div><div class="m">'+
+    esc([c.genre,c.year||""].filter(Boolean).join(" • ")||"PlayStation 2")+'</div>'+
+    (owned?'<button class="ps2addmini done" data-ps2-id="'+owned.id+'">Na coleção ✓</button>'
+      :'<button class="ps2addmini" data-ps2-add="'+esc(c.k)+'">+ Tenho</button>')+'</div>'}
+function ps2RowsHTML(maxRows){
+  var out="",rows=maxRows?PS2_ROWS.slice(0,maxRows):PS2_ROWS;
+  rows.forEach(function(r){
+    var cards=[];
+    r[2].forEach(function(t){var c=PS2_BY_KEY[normKey(t)];if(c)cards.push(ps2HCard(c))});
+    if(cards.length)out+='<div class="rowhead"><h2 class="sec">'+esc(r[0])+'</h2></div>'+
+      '<p class="sub" style="margin-top:0">'+esc(r[1])+'</p>'+
+      '<div class="hscroll">'+cards.join("")+'</div>'});
+  return out}
+function ps2DiscoverHTML(){
+  var genres=Object.keys(PS2_GENRE_COUNTS).sort(function(a,b){
+    return PS2_GENRE_COUNTS[b]-PS2_GENRE_COUNTS[a]});
+  var html='<p class="sub">Muita variedade pra fuçar: clássicos, joias escondidas e o catálogo por gênero. Toque num jogo pra ver e adicionar.</p>'+
+    '<div class="chips"><button class="chip'+(!ui.ps2Genre?" active":"")+
+    '" data-ps2genre="">Tudo</button>'+genres.map(function(g){
+      return '<button class="chip'+(ui.ps2Genre===g?" active":"")+
+      '" data-ps2genre="'+esc(g)+'">'+esc(g)+' ('+PS2_GENRE_COUNTS[g]+')</button>'}).join("")+'</div>';
+  if(!ui.ps2Genre)return html+ps2RowsHTML(0);
+  var list=PS2CAT.filter(function(c){return c.genre===ui.ps2Genre});
+  /* embaralha de forma estavel por semente, pra variar sem perder o lugar */
+  var seed=(ui.ps2Seed||0)*7919+list.length;
+  list=list.slice().sort(function(a,b){
+    return hash(a.k+seed)-hash(b.k+seed)});
+  var shown=list.slice(0,24);
+  return html+'<div class="countline">'+list.length.toLocaleString("pt-BR")+
+    ' jogos de '+esc(ui.ps2Genre)+' no catálogo — mostrando uma seleção</div>'+
+    '<button class="btn secondary" id="ps2Shuffle">Embaralhar seleção</button>'+
+    '<div style="height:14px"></div>'+shown.map(ps2Row).join("")}
+function ps2PopularHTML(){
+  var out=[];
+  PS2_POPULAR.forEach(function(t){var c=PS2_BY_KEY[normKey(t)];if(c)out.push(ps2Row(c))});
+  return out.join("")}
+function ps2SearchHTML(){
+  if(!ui.ps2Query||norm(ui.ps2Query).length<2)
+    return '<h2 class="sec">Clássicos do PS2</h2>'+ps2PopularHTML();
+  var res=searchPS2(ui.ps2Query,24);
+  if(!res.length)return '<div class="empty" style="margin-top:16px"><h3>Não achei esse</h3>'+
+    '<p>Confira a escrita ou tente só um pedaço do nome.</p></div>';
+  return '<div class="countline">'+res.length+
+    ' resultado(s) — toque no + pra adicionar, ou no jogo pra ver detalhes</div>'+
+    res.map(ps2Row).join("")}
+function bindPS2Cards(root){
+  root=root||document;
+  function bind(attr,fn){var els=root.querySelectorAll("["+attr+"]");
+    for(var i=0;i<els.length;i++)(function(el){el.onclick=function(ev){
+      ev.stopPropagation();fn(el.getAttribute(attr),el)}})(els[i])}
+  bind("data-ps2-add",function(k){var c=PS2_BY_KEY[k];if(c)addPS2(c,"tenho")});
+  bind("data-ps2-cat",function(k){var c=PS2_BY_KEY[k];if(c)openPS2Catalog(c)});
+  bind("data-ps2-id",function(id){openPS2Owned(id)});
+  observeCovers(root)}
+function bindPS2View(){
+  var tabs=document.querySelectorAll("[data-ps2tab]");
+  for(var i=0;i<tabs.length;i++)(function(el){el.onclick=function(){
+    ui.ps2Tab=el.getAttribute("data-ps2tab");render()}})(tabs[i]);
+  var chips=document.querySelectorAll("[data-ps2chip]");
+  for(var c=0;c<chips.length;c++)(function(el){el.onclick=function(){
+    ui.ps2Filter=el.getAttribute("data-ps2chip");ui.ps2Limit=36;render()}})(chips[c]);
+  var gchips=document.querySelectorAll("[data-ps2genre]");
+  for(var g=0;g<gchips.length;g++)(function(el){el.onclick=function(){
+    ui.ps2Genre=el.getAttribute("data-ps2genre");render();window.scrollTo(0,0)}})(gchips[g]);
+  var sh=$("ps2Shuffle");if(sh)sh.onclick=function(){ui.ps2Seed=(ui.ps2Seed||0)+1;render()};
+  var more=$("ps2More");if(more)more.onclick=function(){ui.ps2Limit+=36;render()};
+  var inp=$("ps2Search"),deb=null;
+  if(inp)inp.oninput=function(){clearTimeout(deb);deb=setTimeout(function(){
+    ui.ps2Query=inp.value;
+    var out=$("ps2Out");if(out){out.innerHTML=ps2SearchHTML();bindPS2Cards(out)}},220)};
+  bindPS2Cards($("main"))}
+function openPS2Catalog(c){
+  var owned=ps2InCollection(c.title);
+  if(owned){openPS2Owned(owned.id);return}
+  var meta=[c.genre,c.year||""].filter(Boolean).join(" • ");
+  openSheet('<div class="detail-top">'+coverHTML(c,"lg")+
+    '<div class="fields"><h3>'+esc(c.title)+'</h3>'+
+    '<div class="detail-meta">'+esc(meta||"PlayStation 2")+
+    '<br>Ainda não está na sua coleção de PS2</div>'+
+    '<span class="badge ps2">PS2</span></div></div>'+
+    '<div class="btnrow"><button class="btn" id="ps2Tenho">+ Tenho</button>'+
+    '<button class="btn secondary" id="ps2Quero">Quero</button></div>'+
+    '<p class="sub" style="margin-top:14px">Pra conseguir esse jogo hoje: mídia física usada em loja de retrô ou colecionador — o app só organiza sua coleção.</p>'+
+    '<button class="btn secondary" id="ps2Close">Fechar</button>');
+  $("ps2Tenho").onclick=function(){closeSheet();addPS2(c,"tenho")};
+  $("ps2Quero").onclick=function(){closeSheet();addPS2(c,"quero")};
+  $("ps2Close").onclick=closeSheet}
+function openPS2Owned(id){
+  var g=null;(state.ps2Games||[]).forEach(function(x){if(x.id===id)g=x});
+  if(!g)return;
+  var meta=[g.genre,g.year||"","PlayStation 2"].filter(Boolean).join(" • ");
+  openSheet('<div class="detail-top">'+coverHTML(g,"lg")+
+    '<div class="fields"><h3>'+esc(g.title)+'</h3>'+
+    '<div class="detail-meta">'+esc(meta)+
+    (g.addedAt?"<br>Na coleção desde "+fmtDate(g.addedAt):"")+'</div>'+
+    '<span class="badge '+g.status+'">'+statusLabel(g.status)+'</span> '+
+    '<span class="badge ps2">PS2</span></div></div>'+
+    '<label>Status</label><div class="statusgrid" id="ps2Status">'+
+    STATUSES.map(function(s){return '<button data-ps2status="'+s[0]+'" class="'+
+      (g.status===s[0]?"on":"")+'">'+s[1]+"</button>"}).join("")+"</div>"+
+    '<label>Sua nota</label><div class="rate" id="ps2Rate">'+
+    [1,2,3,4,5].map(function(i){return '<button data-ps2rate="'+i+'" class="'+
+      (i<=(g.rating||0)?"on":"")+'">★</button>'}).join("")+"</div>"+
+    '<label>Anotações</label><textarea id="ps2Notes" rows="3" '+
+    'placeholder="Ex.: falta o manual, zerado no difícil...">'+esc(g.notes||"")+"</textarea>"+
+    '<button class="btn" id="ps2Save">Salvar</button>'+
+    '<button class="btn danger" id="ps2Delete">Excluir da coleção de PS2</button>'+
+    '<button class="btn secondary" id="ps2Close">Fechar</button>');
+  var stBtns=document.querySelectorAll("#ps2Status button");
+  for(var i=0;i<stBtns.length;i++)(function(el){el.onclick=function(){
+    g.status=el.getAttribute("data-ps2status");g.updatedAt=Date.now();save();
+    render();openPS2Owned(g.id);
+    toast('"'+g.title+'" agora está como '+statusLabel(g.status)+".")}})(stBtns[i]);
+  var rateBtns=document.querySelectorAll("#ps2Rate button");
+  for(var r=0;r<rateBtns.length;r++)(function(el){el.onclick=function(){
+    var v=+el.getAttribute("data-ps2rate");
+    g.rating=(g.rating===v)?0:v;g.updatedAt=Date.now();save();
+    render();openPS2Owned(g.id)}})(rateBtns[r]);
+  $("ps2Save").onclick=function(){
+    g.notes=$("ps2Notes").value.trim();g.updatedAt=Date.now();save();
+    closeSheet();render();toast("Salvo.")};
+  $("ps2Delete").onclick=function(){
+    confirmSheet("Excluir jogo?",'"'+g.title+'" sai da sua coleção de PS2.',
+      "Excluir",function(){
+        state.ps2Games=state.ps2Games.filter(function(x){return x.id!==g.id});
+        save();closeSheet();render();toast("Jogo excluído.")})};
+  $("ps2Close").onclick=closeSheet}
+
+/* ---- capas e fundos de ports pra Aurora ---- */
+var PORT_ART=[
+ {title:"Gorilla Tag",slug:"gorilla-tag"},
+ {title:"Hollow Knight",slug:"hollow-knight"},
+ {title:"God of War: Ghost of Sparta",slug:"god-of-war-ghost-of-sparta"},
+ {title:"Street Chaves II",slug:"street-chaves-ii"},
+ {title:"Pokémon Stadium",slug:"pokemon-stadium"},
+ {title:"Stardew Valley",slug:"stardew-valley"}];
+function openPorts(){
+  openSheet('<h3>Capas e fundos de ports</h3>'+
+    '<p class="sub">Arte pronta pros ports que rodam no 360: capa 900×600 com nome e fundo 1280×720, do tamanho que a Aurora usa. Toque pra baixar pra galeria.</p>'+
+    PORT_ART.map(function(p,i){
+      return '<div class="portcard"><img src="ports/'+p.slug+'-cover.jpg" alt="">'+
+      '<div class="pb"><p class="pt">'+esc(p.title)+'</p>'+
+      '<div class="btnrow"><button class="btn secondary" data-port-cover="'+i+'">Baixar capa</button>'+
+      '<button class="btn secondary" data-port-bg="'+i+'">Baixar fundo</button></div>'+
+      '<div class="countline" id="portStatus'+i+'"></div></div></div>'}).join("")+
+    '<button class="btn secondary" id="portsClose">Fechar</button>');
+  function bindArt(attr,kind){
+    var els=document.querySelectorAll("["+attr+"]");
+    for(var i=0;i<els.length;i++)(function(el){el.onclick=function(){
+      var p=PORT_ART[+el.getAttribute(attr)];
+      var status=$("portStatus"+el.getAttribute(attr));
+      if(status)status.textContent="Salvando...";
+      downloadPortArt(p,kind,function(msg){
+        if(status)status.textContent=msg})}})(els[i])}
+  bindArt("data-port-cover","cover");bindArt("data-port-bg","bg");
+  $("portsClose").onclick=closeSheet}
+function downloadPortArt(p,kind,done){
+  var src="ports/"+p.slug+(kind==="cover"?"-cover.jpg":"-bg.jpg");
+  loadImage(src).then(function(img){
+    var w=kind==="cover"?900:1280,h=kind==="cover"?600:720;
+    var canvas=makeCanvas(w,h),ctx=canvas.getContext("2d");
+    drawCoverCrop(ctx,img,w,h);
+    var bytes=canvasBytes(canvas,kind==="cover"?"image/png":"image/jpeg",0.9);
+    var name=cleanFileName(p.title,kind==="cover"?" - capa":" - fundo",
+      kind==="cover"?"png":"jpg");
+    bridgeCall("saveImageData",[bytesToBase64(bytes),name],function(res){
+      playSfx(res&&res.ok?"confirm":"back");
+      done(res?res.msg:"Não consegui salvar.")});
+  }).catch(function(){done("Não consegui abrir essa arte.")})}
+
+/* ---- imagem da colecao pra compartilhar ---- */
+function shareCollectionImage(){
+  if(!state.games.length&&!(state.ps2Games||[]).length){
+    toast("Sua coleção tá vazia. Adicione um jogo primeiro.");return}
+  toast("Montando a imagem da sua coleção...");
+  var W=1080,H=1350,canvas=makeCanvas(W,H),ctx=canvas.getContext("2d");
+  var grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,"#16241a");grad.addColorStop(0.55,"#101418");
+  grad.addColorStop(1,"#0b0f13");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=state.settings.accent||"#7ac142";ctx.fillRect(0,0,W,14);
+  var name=state.settings.name||(state.xbox&&state.xbox.gamertag)||"Jogador";
+  ctx.fillStyle="#f2f5f7";ctx.font="900 64px Roboto, Arial, sans-serif";
+  ctx.fillText("Coleção 360",56,110);
+  ctx.font="700 40px Roboto, Arial, sans-serif";ctx.fillStyle="#b7e39a";
+  ctx.fillText("Coleção de "+name,56,168);
+  var s=stats(),ps=ps2Stats();
+  ctx.font="600 34px Roboto, Arial, sans-serif";ctx.fillStyle="#d7e2ea";
+  var line1=s.total+" jogos de Xbox 360 • "+s.zerado+" zerados • "+s.jogando+" jogando";
+  ctx.fillText(line1,56,232);
+  if(ps.total)ctx.fillText("+ "+ps.total+" jogos de PS2 ("+ps.zerado+" zerados)",56,282);
+  var picks=state.games.filter(function(g){return g.status!=="quero"})
+    .slice().sort(function(a,b){return (b.rating||0)-(a.rating||0)||
+      (b.updatedAt||0)-(a.updatedAt||0)}).slice(0,12);
+  var cols=4,cw=228,ch=316,gx=24,gy=24,x0=56,y0=ps.total?330:300;
+  function drawFallback(g,x,y){
+    var h=hash(g.title)%360;
+    ctx.fillStyle="hsl("+h+",55%,30%)";
+    ctx.fillRect(x,y,cw,ch);
+    ctx.fillStyle="#fff";ctx.font="900 30px Roboto, Arial, sans-serif";
+    wrapCanvasText(ctx,g.title,x+16,y+52,cw-32,36,6)}
+  var jobs=picks.map(function(g,i){
+    var x=x0+(i%cols)*(cw+gx),y=y0+Math.floor(i/cols)*(ch+gy);
+    var src=g.customCover||(g.tid?"covers/"+String(g.tid).toUpperCase()+".webp":"");
+    if(!src){drawFallback(g,x,y);return Promise.resolve()}
+    return loadImage(src).then(function(img){
+      ctx.save();ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(x,y,cw,ch,14);else ctx.rect(x,y,cw,ch);
+      ctx.clip();drawCoverCropAt(ctx,img,x,y,cw,ch);ctx.restore();
+    }).catch(function(){drawFallback(g,x,y)})});
+  Promise.all(jobs).then(function(){
+    ctx.fillStyle="#9fb0bc";ctx.font="600 30px Roboto, Arial, sans-serif";
+    ctx.fillText("Organizado no app Coleção 360",56,H-48);
+    var bytes=canvasBytes(canvas,"image/jpeg",0.9);
+    bridgeCall("saveImageData",
+      [bytesToBase64(bytes),"minha-colecao-360.jpg"],function(res){
+        if(res&&res.ok){
+          playSfx("confirm");
+          if(res.uri&&window.AndroidBridge&&AndroidBridge.shareFile)
+            toast("Imagem salva na galeria.","Compartilhar",function(){
+              AndroidBridge.shareFile(res.uri,"Minha coleção — Coleção 360")});
+          else toast(res.msg||"Imagem salva na galeria.");
+        }else toast(res?res.msg:"Não consegui salvar a imagem.")})})}
+function drawCoverCropAt(ctx,img,x,y,w,h){
+  var scale=Math.max(w/img.width,h/img.height);
+  var dw=img.width*scale,dh=img.height*scale;
+  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+
+
 /* ============ navegacao ============ */
-var VIEWS=[["inicio","Início","⌂"],["colecao","Coleção","▦"],["buscar","Buscar","⌕"],
+var VIEWS=[["inicio","Início","⌂"],["colecao","Coleção","▦"],["ps2","PS2","▣"],["buscar","Buscar","⌕"],
 ["recomendados","Pra você","★"],["ajuda","Ajuda","?"],["config","Config","⚙"]];
 /* uma navegacao principal so: a inferior. Ajuda fica no "?" do topo
    e tambem dentro de Configuracoes. */
@@ -2356,7 +2778,7 @@ var NAV_VIEWS=VIEWS.filter(function(v){return v[0]!=="ajuda"});
 var currentView="inicio";
 var ui={filter:"todos",query:"",sort:null,viewMode:null,searchQuery:"",searchResults:null,
   exGenre:"",exDecade:"",exSort:"popular",exLimit:24,exCover:false,exTU:false,exPorts:false,exExtra:"",
-  colLimit:36,gemSeed:0,xboxWizard:false,xboxStep:1,homeMore:false};
+  colLimit:36,gemSeed:0,xboxWizard:false,xboxStep:1,homeMore:false,ps2Tab:null,ps2Query:"",ps2Filter:"todos",ps2Limit:36,ps2Genre:"",ps2Seed:0};
 function go(view){if(view!==currentView)playSfx("nav");currentView=view;render();window.scrollTo(0,0)}
 function renderNav(){
   $("bottomnav").innerHTML=NAV_VIEWS.map(function(v){
@@ -2369,9 +2791,13 @@ function renderNav(){
     hb.onclick=function(){go("ajuda")}}
   $("fab").style.display=(currentView==="buscar")?"none":"block"}
 function applySettings(){
+  var inPS2=(typeof currentView!=="undefined"&&currentView==="ps2");
   document.body.className="skin-"+(state.settings.skin||"classico")+
     (state.settings.fontSize==="grande"?" fs-grande":
-     state.settings.fontSize==="maior"?" fs-maior":"");
+     state.settings.fontSize==="maior"?" fs-maior":"")+
+    (inPS2?" console-ps2":"");
+  var lg=$("logo360");
+  if(lg)lg.innerHTML=inPS2?'Coleção <span>PS2</span>':'Coleção <span>360</span>';
   document.documentElement.style.setProperty("--accent",state.settings.accent);
   document.documentElement.style.setProperty("--accent2",state.settings.accent2);
   var xb=(typeof state!=="undefined")?state.xbox:null;
@@ -2591,6 +3017,8 @@ function viewInicio(){
     '<button class="tile dark" id="bulkTile2"><div class="big">≡</div><div class="lbl">Importar vários</div><div class="hint">cole sua lista de uma vez</div></button>'+
     '<button class="tile dark" data-go2="ajuda"><div class="big">?</div><div class="lbl">Dúvidas e suporte</div><div class="hint">backup, capas, ports</div></button>'+
     '<button class="tile dark" data-go2="config"><div class="big">⚙</div><div class="lbl">Configurações</div><div class="hint">tema, nome e backup</div></button>'+
+    '<button class="tile dark" id="portsTile"><div class="big">▦</div><div class="lbl">Capas de ports</div><div class="hint">capa e fundo pra Aurora</div></button>'+
+    '<button class="tile blue" data-go2="ps2"><div class="big">PS2</div><div class="lbl">Coleção de PS2</div><div class="hint">seus jogos de PlayStation 2</div></button>'+
     '<button class="tile dark" data-share-app="1"><div class="big">↗</div><div class="lbl">Compartilhar o app</div><div class="hint">manda pra galera do 360</div></button></div>';
   if(simple)html+='<button class="btn secondary" id="homeLessBtn">Ver menos</button>';
   return html}
@@ -2625,7 +3053,9 @@ function viewColecao(){
     '</select><div class="seg"><button data-mode="grid" class="'+(mode==="grid"?"active":"")+'">Grade</button>'+
     '<button data-mode="list" class="'+(mode==="list"?"active":"")+'">Lista</button></div></div>'+
     '<div class="sharebtns"><button class="btn secondary" id="shareColBtn">Compartilhar coleção</button>'+
+    '<button class="btn secondary" id="shareImgBtn">Imagem da coleção</button>'+
     '<button class="btn secondary" id="shareWishBtn">Compartilhar desejos</button></div>'+
+    '<button class="btn secondary" id="portsBtn">Capas e fundos de ports pra Aurora</button>'+
     '<button class="btn secondary" id="auroraBulkBtn">Pacote Aurora de vários jogos (ZIP)</button>';
   if(!state.games.length){
     html+='<div class="empty"><div class="em">▦</div><h3>Nenhum jogo ainda</h3>'+
@@ -2744,7 +3174,7 @@ function viewAjuda(){
   faqItem("O que significa “TU cadastrada no XboxUnity”?","Significa que existe uma <b>Title Update</b> (atualização do jogo) registrada no XboxUnity pra aquele título. É só uma informação pra você saber — o app não baixa atualizações nem jogos, ele só organiza sua coleção.")+
   faqItem("Como funcionam as recomendações?","Na aba <b>Pra você</b>, o app analisa sua coleção no próprio celular: gêneros que você mais tem, franquias que você joga, época dos jogos e suas notas — jogo zerado e bem avaliado pesa mais. Se dispensar uma sugestão em “Não tenho interesse”, ela some e as próximas melhoram.")+
   faqItem("A busca não achou meu jogo. E agora?","Tente só um pedaço do nome (ex.: “forza” ou “creed”). Se mesmo assim não aparecer, use <b>“Adicionar manualmente”</b> na aba Buscar e preencha nome, gênero e ano do seu jeito.")+
-  faqItem("O Android mostrou um aviso ao instalar?","É normal. Como o Coleção 360 é distribuído fora da Play Store e o desenvolvedor ainda não é conhecido do Google, o <b>Play Protect</b> mostra “a verificação do app é recomendada / este app ainda não foi analisado”. Toque em <b>“Instalar sem análise”</b> pra instalar direto, ou em “Verificar app” se preferir que o Google analise antes. Pra conferir que o arquivo é o oficial: o nome do app é <b>Coleção 360</b> e o arquivo da versão 1.5.1 tem <b>cerca de 84 MB</b> (as capas vão embutidas nele). Se o nome ou o tamanho forem bem diferentes, não instale e peça o arquivo de novo pra quem te mandou.")+
+  faqItem("O Android mostrou um aviso ao instalar?","É normal. Como o Coleção 360 é distribuído fora da Play Store e o desenvolvedor ainda não é conhecido do Google, o <b>Play Protect</b> mostra “a verificação do app é recomendada / este app ainda não foi analisado”. Toque em <b>“Instalar sem análise”</b> pra instalar direto, ou em “Verificar app” se preferir que o Google analise antes. Pra conferir que o arquivo é o oficial: o nome do app é <b>Coleção 360</b> e o arquivo da versão 1.6 tem <b>cerca de 85 MB</b> (as capas vão embutidas nele). Se o nome ou o tamanho forem bem diferentes, não instale e peça o arquivo de novo pra quem te mandou.")+
   faqItem("Como uso o pacote pra Aurora?","Nos detalhes de um jogo, toque em <b>“Pacote pra Aurora (ZIP)”</b> — ou, na aba Coleção, em “Pacote Aurora de vários jogos”. O app baixa capa, fundo, ícone e banner e monta um ZIP já na estrutura que a Aurora entende. Extraia no pendrive/HD, copie a pasta <b>Aurora</b> do ZIP pra onde a Aurora está instalada (juntando com a que já existe) e, no console, abra <b>Settings &gt; Assets &gt; Import</b>. Dentro do ZIP tem um LEIAME.txt com o passo a passo. O pacote só tem imagens e textos do jogo — nada de jogo ou TU.")+
   faqItem("Posso baixar capa e fundo de um jogo?","Pode. Nos detalhes de cada jogo tem <b>“Baixar capa”</b> (900×600, o wrap completo), <b>“Baixar fundo”</b> (1280×720), <b>“Usar como fundo do app”</b> e <b>“Ver capas alternativas”</b> pra escolher outra capa do acervo XboxUnity quando houver mais de uma. As imagens salvam na galeria, no álbum Colecao360 (no Android 9, o sistema pede pra você escolher a pasta).")+
   faqItem("O app funciona sem internet?","Sua coleção, busca, recomendações, sinopses dos jogos mais conhecidos, os fundos do app e as capas embutidas funcionam offline. Só capa alternativa, baixar capa/fundo, pacote pra Aurora e a sincronização da conta Xbox precisam de internet.")+
@@ -2757,6 +3187,9 @@ function viewAjuda(){
   faqItem("O que são os ports?","São jogos que não saíram oficialmente pro Xbox 360, mas ganharam versão feita pela comunidade que roda no console. No catálogo eles têm o selo <b>Port</b>, dá pra filtrar só eles em <b>Buscar → Explorar</b> e eles entram na busca e nas recomendações normalmente. O app só cataloga e organiza — não baixa jogo nenhum.")+
   faqItem("De onde vem a sinopse dos jogos?","Dos jogos mais conhecidos, a sinopse já vem salva no app, em português e funcionando offline — texto da <b>Wikipédia</b> (licença CC BY-SA, com crédito na tela), limpo do que é ficha técnica pra contar a história e como se joga. Pros outros, o app busca na hora ao abrir os detalhes e guarda no aparelho. Se só existir em inglês, aparece um selo avisando. Sem texto confiável, mostra um resuminho montado com gênero, ano e franquia, sem inventar história.")+
   faqItem("Como conecto minha conta Xbox?","Em <b>Configurações → Conta Xbox</b> tem um passo a passo guiado: você abre o <b>xbl.io</b> no navegador, entra com sua conta Microsoft <b>lá no site</b>, copia a chave pessoal gratuita e cola aqui no app. Ao conectar, ele já sincroniza e importa seus jogos sozinho — e depois mantém tudo atualizado ao abrir o app, sem você precisar tocar em nada. Dá pra desligar a sincronização automática nas configurações da conta; aí volta a conferência manual antes de importar.")+
+  faqItem("Tem jogos de PlayStation 2 também?","Tem! Na aba <b>PS2</b> fica sua coleção de PlayStation 2, separada da do 360, com catálogo de milhares de jogos, busca que aceita erro de escrita, capa, status (Tenho/Jogando/Zerado/Quero), nota e anotações. As capas dos clássicos já vêm no app; as outras baixam na hora que aparecem na tela e ficam em cache.")+
+  faqItem("Onde acho capa e fundo dos ports?","Na aba <b>Coleção</b>, em <b>“Capas e fundos de ports pra Aurora”</b>: Gorilla Tag, Hollow Knight, God of War: Ghost of Sparta, Street Chaves II, Pokémon Stadium e Stardew Valley, com capa 900×600 e fundo 1280×720 prontos pra baixar. É só arte — o app não baixa jogo nenhum.")+
+  faqItem("Como compartilho minha coleção em imagem?","Na aba <b>Coleção</b>, toque em <b>“Imagem da coleção”</b>: o app monta uma imagem com suas capas e seus números, salva na galeria e oferece compartilhar na hora. Boa pra mandar no grupo ou postar.")+
   faqItem("Vocês pedem minha senha da Microsoft?","<b>Nunca.</b> O login acontece só no site xbl.io, no seu navegador. O app recebe apenas uma chave de acesso que você pode revogar no site quando quiser. A chave fica guardada só neste celular, não entra no backup exportado e não é compartilhada com ninguém. Pra sair, use <b>Desconectar conta</b> em Configurações.")+
   faqItem("O app é grátis mesmo?","É. Nenhuma função é travada. Quem quiser pode apoiar com qualquer valor no Pix que aparece aqui em cima, ou só compartilhar o app com a galera — já ajuda demais.")+
   supportCardHTML()+
@@ -2838,12 +3271,13 @@ function viewConfig(){
   '<div class="cardbox"><h3>Zona de perigo</h3><p>Apaga todos os jogos, notas e personalizações deste aparelho. Não tem volta — faça backup antes.</p>'+
   '<button class="btn danger" id="wipeBtn">Apagar todos os meus dados</button></div>'+
   '<p class="sub" style="text-align:center">Coleção 360 • catálogo com '+CAT.length.toLocaleString("pt-BR")+
-  ' jogos • versão 1.5.1 • suas informações ficam só neste celular</p>'}
+  ' jogos • versão 1.6 • suas informações ficam só neste celular</p>'}
 function render(){
   applySettings();renderNav();
   var html="";
   if(currentView==="inicio")html=viewInicio();
   else if(currentView==="colecao")html=viewColecao();
+  else if(currentView==="ps2")html=viewPS2();
   else if(currentView==="buscar")html=viewBuscar();
   else if(currentView==="recomendados")html=viewRecomendados();
   else if(currentView==="ajuda")html=viewAjuda();
@@ -2872,6 +3306,7 @@ function bindView(){
     var rt=$("rouletteTile");if(rt)rt.onclick=function(){openRoulette()};
     var bt=$("bulkTile");if(bt)bt.onclick=function(){openBulkImport()};
     var bt2=$("bulkTile2");if(bt2)bt2.onclick=function(){openBulkImport()};
+    var pt=$("portsTile");if(pt)pt.onclick=function(){openPorts()};
     var ab=$("achBtn");if(ab)ab.onclick=function(){openAchievements()};
     var gs=$("gemShuffle");if(gs)gs.onclick=function(){
       ui.gemSeed++;
@@ -2882,6 +3317,8 @@ function bindView(){
     var scb=$("shareColBtn");if(scb)scb.onclick=function(){shareCollection("colecao")};
     var swb=$("shareWishBtn");if(swb)swb.onclick=function(){shareCollection("quero")};
     var abb=$("auroraBulkBtn");if(abb)abb.onclick=function(){openAuroraBulk()};
+    var sib=$("shareImgBtn");if(sib)sib.onclick=function(){shareCollectionImage()};
+    var ptb=$("portsBtn");if(ptb)ptb.onclick=function(){openPorts()};
     var cs=$("colSearch"),deb=null;
     if(cs)cs.oninput=function(){clearTimeout(deb);deb=setTimeout(function(){
       ui.query=cs.value;ui.colLimit=36;var pos=cs.selectionStart;render();
@@ -2901,6 +3338,7 @@ function bindView(){
     var modes=document.querySelectorAll("[data-mode]");
     for(var m=0;m<modes.length;m++)(function(el){el.onclick=function(){
       ui.viewMode=el.getAttribute("data-mode");ui.colLimit=36;state.settings.view=ui.viewMode;save();render()}})(modes[m])}
+  if(currentView==="ps2")bindPS2View();
   if(currentView==="buscar"){
     var bs=$("catSearch"),deb2=null;
     if(bs){bs.oninput=function(){clearTimeout(deb2);deb2=setTimeout(function(){
@@ -3005,11 +3443,11 @@ function bindConfig(){
   $("wipeBtn").onclick=function(){confirmSheet("Apagar tudo?",
     "Isso apaga sua coleção inteira deste aparelho, sem volta. Já fez backup?",
     "Apagar tudo",function(){
-      state.games=[];state.dismissed=[];state.coverCache={};state.coverFail={};state.synCache={};state.achSeen=[];state.xbox=null;XboxProvider.clearKey();save();closeSheet();
+      state.games=[];state.ps2Games=[];state.dismissed=[];state.coverCache={};state.coverFail={};state.synCache={};state.achSeen=[];state.xbox=null;XboxProvider.clearKey();save();closeSheet();
       toast("Dados apagados. Prateleira zerada.");go("inicio")})}}
 function backupText(){
   return JSON.stringify({app:"colecao360",version:1,exportedAt:new Date().toISOString(),
-    games:state.games,settings:state.settings,dismissed:state.dismissed},null,1)}
+    games:state.games,ps2Games:state.ps2Games||[],settings:state.settings,dismissed:state.dismissed},null,1)}
 function shareBackup(){
   var text=backupText();
   if(window.AndroidBridge&&AndroidBridge.shareText){
@@ -3031,6 +3469,9 @@ function importBackup(text){
     games.forEach(function(g){if(!g||!g.title)return;
       if(inCollection(g.title)){skipped++;return}
       addGame(g,true);added++});
+    (d.ps2Games||[]).forEach(function(g){if(!g||!g.title)return;
+      if(!ps2InCollection(g.title)){g.platform="ps2";if(!g.id)g.id=uid();
+        state.ps2Games.unshift(g);added++}else skipped++});
     if(d.settings&&d.settings.name&&!state.settings.name)
       state.settings.name=d.settings.name;
     save();render();checkAchievements();
@@ -3318,7 +3759,7 @@ function openRoulette(){
         rouletteLastId=pick.id;
         $("rCover").innerHTML=coverHTML(pick,"lg");
         $("rTitle").textContent=pick.title;
-        $("rMeta").textContent=[pick.genre,pick.year||"",statusLabel(pick.status)]
+        $("rMeta").textContent=[pick.platform==="ps2"?"PS2":"Xbox 360",pick.genre,pick.year||"",statusLabel(pick.status)]
           .filter(Boolean).join(" • ")+(pick.rating?" • sua nota "+pick.rating+" de 5":"");
         observeCovers($("rCover"));
         btn.disabled=false;btn.textContent="Girar de novo";playSfx("win");
@@ -3329,7 +3770,7 @@ function openRoulette(){
           pick.status="jogando";pick.updatedAt=Date.now();save();
           closeSheet();render();checkAchievements();
           toast("Boa jogatina com "+pick.title+"!")};
-        $("rDetail").onclick=function(){openOwnedDetails(pick.id)}}},85)}}
+        $("rDetail").onclick=function(){if(pick.platform==="ps2")openPS2Owned(pick.id);else openOwnedDetails(pick.id)}}},85)}}
 function openBulkImport(){
   var html='<h3>Importar vários de uma vez</h3>'+
     '<p class="sub">Cole sua lista: um nome por linha ou separados por vírgula. '+
@@ -3455,7 +3896,7 @@ function openAuroraBulk(){
       return}
     this.disabled=true;
     downloadAuroraPackage(chosen,$("abStatus"))}}
-$("fab").onclick=function(){playSfx("nav");go("buscar")};
+$("fab").onclick=function(){playSfx("nav");if(currentView==="ps2"){ui.ps2Tab="buscar";render()}else go("buscar")};
 window.__androidBack=function(){
   if($("overlay").classList.contains("open")){closeSheet();return true}
   if(currentView!=="inicio"){go("inicio");return true}

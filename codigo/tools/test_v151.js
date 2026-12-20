@@ -30,12 +30,11 @@ for (const [tid, nome] of [["4D5307E6", "Halo 3"], ["5841144F", "Jet Car Stunts"
     fs.readFileSync(p).slice(0, 4).toString() === "RIFF";
   check("capa embutida valida: " + nome, ok);
 }
-check("versao 1.5.1 code 8",
-  manifest.includes('android:versionCode="8"') &&
-  manifest.includes('android:versionName="1.5.1"'));
+check("versao >= 1.5.1 (capas embutidas seguem)",
+  /android:versionCode="(8|9|[1-9][0-9]+)"/.test(manifest));
 check("chave Pix nova presente, antiga ausente",
   html.includes("3558592a-f37e-4af5-b19a-79a5c0443a5f") &&
-  !/chave Pix[^<]*@/.test(html));
+  !/@gmail\.com/i.test(html));
 
 // ---- comportamento ----
 function makeEl() {

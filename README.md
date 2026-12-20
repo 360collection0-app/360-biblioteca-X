@@ -1,16 +1,19 @@
 # Coleção 360
 
-Organize sua coleção de jogos de Xbox 360 no celular, com capas,
-recomendações, sinopses e ajuda para quem usa Aurora.
+Organize suas coleções de jogos de Xbox 360 e PlayStation 2 no celular,
+com capas, recomendações, sinopses e ajuda para quem usa Aurora. Também
+tem versão para PC, direto no navegador.
 
-**Versão atual: 1.5.1** (cerca de 84 MB, Android 9 ou mais novo)
+**Versão atual: 1.6** (cerca de 79 MB, Android 9 ou mais novo)
 
 ## O que é
 
 O **Coleção 360** é um aplicativo Android gratuito para organizar os
-jogos de Xbox 360 que você tem, está jogando, já zerou ou quer ter. Ele
-foi feito pensando em quem curte o 360 até hoje, inclusive quem usa a
-dashboard Aurora e vive esbarrando em jogo sem capa.
+jogos de Xbox 360 e de PlayStation 2 que você tem, está jogando, já
+zerou ou quer ter, com as coleções de cada console separadas. Ele foi
+feito pensando em quem curte o 360 até hoje, inclusive quem usa a
+dashboard Aurora e vive esbarrando em jogo sem capa — e, agora, também
+em quem mantém o PS2 ligado.
 
 Sem cadastro, sem login obrigatório e sem servidor: **sua coleção fica
 salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
@@ -20,12 +23,21 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
 - **Catálogo com 7.527 jogos** de Xbox 360 (incluindo XBLA, indie,
   clássicos e ports/homebrew), com busca que corrige erro de digitação:
   pode escrever "assasins creed" que ele entende
-- **Capas já dentro do app**: as capas de 6.448 jogos vêm embutidas e
-  aparecem na hora, sem esperar baixar; as demais são buscadas
-  automaticamente, do jeito que a Aurora faz, com cache offline
+- **Aba de PS2**: catálogo com 4.757 jogos, busca que corrige erro de
+  digitação e coleção própria, separada da do Xbox 360. Na aba do PS2 o
+  app muda para azul e preto, no clima PlayStation; no Xbox continua
+  verde. A aba **Descobrir** do PS2 traz clássicos, joias escondidas,
+  RPG, terror, corrida, luta e mais
+- **Capas já dentro do app**: as capas de 6.448 jogos de Xbox 360 e as
+  dos jogos de PS2 mais populares vêm embutidas e aparecem na hora, sem
+  esperar baixar; as demais são buscadas automaticamente, com cache
+  offline. Na v1.6 as capas foram comprimidas e o app ficou menor que a
+  versão anterior, mesmo com a aba de PS2
 - **Pacote para Aurora**: jogo sem capa no console? Baixe o pacote
   pronto no celular, copie para o pendrive e importe na Aurora. Dá para
-  fazer de vários jogos de uma vez
+  fazer de vários jogos de uma vez. Inclui capas e fundos de ports:
+  Gorilla Tag, Hollow Knight, God of War: Ghost of Sparta, Street
+  Chaves II, Pokémon Stadium e Stardew Valley
 - **Recomendações de acordo com sua coleção**, variadas e sem repetir
   franquia, incluindo uma parte de "diferente pra variar", com joias
   escondidas fora do óbvio
@@ -37,7 +49,12 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
   avatar e gamerscore no app, sem precisar tocar em botão
 - **Começo guiado** para quem abre o app pela primeira vez: conectar a
   conta, montar a coleção ou resolver capa na Aurora, em poucos toques
-- **"O que jogar hoje?"**: sorteio para atacar o backlog
+- **"O que jogar hoje?"**: roleta para atacar o backlog, sorteando
+  também os jogos de PS2 que você ainda não zerou
+- **Imagem da coleção**: gere uma imagem com seus jogos para
+  compartilhar no grupo ou no Instagram
+- **Versão para PC**: abre direto no navegador, sem instalar nada, em
+  [360collection0-app.github.io/360-biblioteca-X/pc/](https://360collection0-app.github.io/360-biblioteca-X/pc/)
 - Conquistas estilo gamerscore, estatísticas, temas inspirados nas eras
   da dashboard, sons de interface e backup da coleção para trocar de
   celular
@@ -64,6 +81,12 @@ Acompanhe o projeto no Instagram:
 
 Atualizações instalam por cima da versão anterior e **não apagam sua
 coleção**.
+
+## Usar no PC
+
+Quem prefere o computador pode usar a versão para PC, que abre direto
+no navegador, sem instalar nada:
+[360collection0-app.github.io/360-biblioteca-X/pc/](https://360collection0-app.github.io/360-biblioteca-X/pc/)
 
 ## Privacidade
 
@@ -111,6 +134,9 @@ Este é um projeto de fã, feito pela comunidade e para a comunidade:
   baixado sob demanda
 - **Dados dos jogos**: base pública x360db e
   [Wikidata](https://www.wikidata.org) (CC0)
+- **Catálogo e capas de PS2**: títulos e capas do repositório público
+  libretro-thumbnails (Sony - PlayStation 2), anos da Wikipédia e
+  gêneros do Wikidata
 - **Sinopses**: [Wikipédia](https://pt.wikipedia.org) (CC BY-SA), com
   crédito exibido no app
 - **Conta Xbox**: [OpenXBL](https://xbl.io), serviço não-oficial de
@@ -119,9 +145,11 @@ Este é um projeto de fã, feito pela comunidade e para a comunidade:
 ## Aviso
 
 O Coleção 360 é um aplicativo **não-oficial**, feito por fã. Não tem
-ligação com a Microsoft, com o Xbox ou com as produtoras dos jogos
-citados. Ele é apenas um organizador de coleção: não baixa jogos nem
-atualizações de título (TU), e não oferece links de download de jogos.
+ligação com a Microsoft, com o Xbox, com a Sony, com o PlayStation ou
+com as produtoras dos jogos citados. Ele é apenas um organizador de
+coleção: não baixa jogos nem atualizações de título (TU), e não oferece
+links de download de jogos.
 
-Xbox e Xbox 360 são marcas da Microsoft. Todos os nomes de jogos e
-capas pertencem aos seus respectivos donos.
+Xbox e Xbox 360 são marcas da Microsoft. PlayStation e PS2 são marcas
+da Sony. Todos os nomes de jogos e capas pertencem aos seus respectivos
+donos.

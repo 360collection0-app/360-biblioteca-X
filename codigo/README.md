@@ -1,7 +1,7 @@
 # Código-fonte do Coleção 360
 
-Código do aplicativo Android **Coleção 360** (versão 1.5.1), um
-organizador de coleção de jogos de Xbox 360. É um app híbrido: uma
+Código do aplicativo Android **Coleção 360** (versão 1.6), um
+organizador de coleção de jogos de Xbox 360 e PlayStation 2. É um app híbrido: uma
 WebView com toda a interface e a lógica em HTML/JavaScript, e uma ponte
 nativa em Java para rede, arquivos e pacotes da Aurora. Sem Gradle, sem
 servidor: os dados de cada pessoa ficam no próprio celular.
@@ -17,6 +17,8 @@ servidor: os dados de cada pessoa ficam no próprio celular.
 - `assets/meta.js` — dados dos jogos (gênero, ano, desenvolvedora etc.)
 - `assets/synopses.js` — sinopses embutidas, em português para mais de
   1.500 jogos (fontes e licenças no README principal)
+- `assets/ps2.js` — catálogo de PS2 com 4.757 jogos (só metadados;
+  fontes no cabeçalho do arquivo e no README principal)
 - `tools/` — scripts que geram catálogo, dados, sinopses, arte e capas,
   e os testes automatizados de cada versão
 - `build.sh` — compila e assina o APK
@@ -39,10 +41,13 @@ atualiza por cima da versão oficial, porque a assinatura é outra.
 
 ## O que não está neste repositório
 
-- **Capas embutidas** (`assets/covers/`, 6.448 imagens WebP): são
-  geradas pelo script `tools/build_covers.py` a partir da mesma fonte
-  pública que a Aurora usa (XboxUnity). Sem elas, o app baixa as capas
-  sob demanda, como nas versões anteriores.
+- **Capas embutidas** (`assets/covers/`, 6.448 imagens WebP do Xbox 360,
+  e `assets/ps2covers/`, capas dos jogos de PS2 mais populares): as do
+  360 são geradas pelo script `tools/build_covers.py` a partir da mesma
+  fonte pública que a Aurora usa (XboxUnity). Sem elas, o app baixa as
+  capas sob demanda, como nas versões anteriores.
+- **Capas e fundos de ports** (`assets/ports/`): imagens binárias dos
+  ports da seção Aurora.
 - **Arte, fundos e sons** (`assets/art/`, `assets/bg/`, `assets/sfx/`,
   `res/`): arquivos binários gerados pelos scripts em `tools/`.
 - **Dados brutos de build** e a **chave de assinatura**: ficam fora por
@@ -50,6 +55,7 @@ atualiza por cima da versão oficial, porque a assinatura é outra.
 
 ## Aviso
 
-Projeto de fã, não-oficial, sem ligação com a Microsoft ou com o Xbox.
+Projeto de fã, não-oficial, sem ligação com a Microsoft, com o Xbox,
+com a Sony ou com o PlayStation.
 O app é apenas um organizador de coleção: não baixa jogos nem
 atualizações de título (TU) e não oferece links de download de jogos.
