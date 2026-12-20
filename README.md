@@ -3,7 +3,7 @@
 Organize sua coleção de jogos de Xbox 360 no celular, com capas,
 recomendações, sinopses e ajuda para quem usa Aurora.
 
-**Versão atual: 1.5** (6,9 MB, Android 9 ou mais novo)
+**Versão atual: 1.5.1** (cerca de 84 MB, Android 9 ou mais novo)
 
 ## O que é
 
@@ -20,8 +20,9 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
 - **Catálogo com 7.527 jogos** de Xbox 360 (incluindo XBLA, indie,
   clássicos e ports/homebrew), com busca que corrige erro de digitação:
   pode escrever "assasins creed" que ele entende
-- **Capas automáticas**, do jeito que a Aurora faz, com cache para
-  funcionar offline depois da primeira vez
+- **Capas já dentro do app**: as capas de 6.448 jogos vêm embutidas e
+  aparecem na hora, sem esperar baixar; as demais são buscadas
+  automaticamente, do jeito que a Aurora faz, com cache offline
 - **Pacote para Aurora**: jogo sem capa no console? Baixe o pacote
   pronto no celular, copie para o pendrive e importe na Aurora. Dá para
   fazer de vários jogos de uma vez
@@ -48,8 +49,7 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
 
 Baixe o APK mais recente na
 [página de download do app](https://muse.ai/s/colecao-360-baixar-o-app-xvxj6xtxkx00hdq7/YZAYiVWP6_cq2k0IOC88KCNP2tRNUHhGWfTcHiUq0DI)
-ou na página de [**Releases**](../../releases) deste repositório, quando
-houver uma versão publicada aqui.
+ou na página de [**Releases**](../../releases) deste repositório.
 
 1. Abra o arquivo no celular (Android 9 ou mais novo)
 2. O Android vai pedir permissão para instalar de fora da Play Store:
@@ -93,12 +93,19 @@ do Android e a versão do app, que ajuda demais.
 
 O histórico de versões está no [CHANGELOG](CHANGELOG.md).
 
+## Código-fonte
+
+O código do app é aberto e fica na pasta [`codigo/`](codigo/), com
+instruções de compilação. A chave de assinatura oficial e os arquivos
+binários gerados (capas, arte e sons) não fazem parte do repositório.
+
 ## Créditos e fontes
 
 Este é um projeto de fã, feito pela comunidade e para a comunidade:
 
 - **Capas**: [XboxUnity](https://xboxunity.net), a mesma fonte que a
-  Aurora usa, baixadas sob demanda
+  Aurora usa; as mais usadas vêm embutidas no app e o restante é
+  baixado sob demanda
 - **Dados dos jogos**: base pública x360db e
   [Wikidata](https://www.wikidata.org) (CC0)
 - **Sinopses**: [Wikipédia](https://pt.wikipedia.org) (CC BY-SA), com
