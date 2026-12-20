@@ -48,8 +48,11 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
 ## Como instalar
 
 Baixe o APK mais recente na
-[página de download do app](https://muse.ai/s/colecao-360-baixar-o-app-xvxj6xtxkx00hdq7/YZAYiVWP6_cq2k0IOC88KCNP2tRNUHhGWfTcHiUq0DI)
+[página de download do app](https://360collection0-app.github.io/360-biblioteca-X/)
 ou na página de [**Releases**](../../releases) deste repositório.
+
+Acompanhe o projeto no Instagram:
+[@_colecionador360](https://www.instagram.com/_colecionador360/)
 
 1. Abra o arquivo no celular (Android 9 ou mais novo)
 2. O Android vai pedir permissão para instalar de fora da Play Store:
