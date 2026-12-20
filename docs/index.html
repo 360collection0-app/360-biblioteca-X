@@ -5,32 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coleção 360 — sua coleção de Xbox 360 no celular</title>
 <meta name="description" content="Organize sua coleção de jogos de Xbox 360 no celular: 7.527 jogos no catálogo, capas instantâneas, recomendações, sinopses e pacote de capas para Aurora. Grátis, sem login obrigatório, Android 9 ou mais novo.">
+<link rel="canonical" href="https://360collection0-app.github.io/360-biblioteca-X/">
+<meta name="theme-color" content="#101410">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Coleção 360">
+<meta property="og:title" content="Coleção 360 — sua coleção de Xbox 360 no celular">
+<meta property="og:description" content="Catálogo com 7.527 jogos, capas instantâneas, recomendações e sinopses. Grátis, sem login obrigatório, para Android 9 ou mais novo.">
+<meta property="og:url" content="https://360collection0-app.github.io/360-biblioteca-X/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Coleção 360 — sua coleção de Xbox 360 no celular">
+<meta name="twitter:description" content="Catálogo com 7.527 jogos, capas instantâneas, recomendações e sinopses. Grátis, sem login obrigatório, para Android 9 ou mais novo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23107c10'/%3E%3Cpath d='M18 18 L46 46 M46 18 L18 46' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.visitorbadge.io">
 <style>
   :root{
     --verde:#107c10;
-    --verde-claro:#52b043;
+    --verde-claro:#6fca5f;
     --verde-escuro:#0b4d0b;
     --fundo:#101410;
     --painel:#1a201a;
     --painel2:#222a22;
     --texto:#f2f5f2;
-    --muted:#b9c4b9;
-    --borda:#334033;
+    --muted:#c9d4c9;
+    --borda:#3d4d3d;
+    --foco:#b7f0a8;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
     background:
       radial-gradient(900px 420px at 50% -120px, rgba(82,176,67,.28), transparent 65%),
       linear-gradient(180deg,#141a14 0%,var(--fundo) 340px);
     color:var(--texto);
-    line-height:1.55;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 44px}
   header{text-align:center;padding:26px 0 8px}
   .logo{
     width:74px;height:74px;margin:0 auto 16px;border-radius:50%;
-    background:radial-gradient(circle at 32% 28%, #9be15d 0%, var(--verde-claro) 38%, var(--verde) 68%, var(--verde-escuro) 100%);
+    background:radial-gradient(circle at 32% 28%, #9be15d 0%, #52b043 38%, var(--verde) 68%, var(--verde-escuro) 100%);
     box-shadow:0 10px 28px rgba(16,124,16,.45), inset 0 -8px 16px rgba(0,0,0,.28);
     position:relative;
   }
@@ -40,56 +57,78 @@
   }
   .logo::before{transform:translate(-50%,-50%) rotate(38deg)}
   .logo::after{transform:translate(-50%,-50%) rotate(-38deg)}
-  h1{font-size:2.35rem;font-weight:300;letter-spacing:.5px}
+  h1{font-size:2.35rem;line-height:1.15;font-weight:300;letter-spacing:.5px}
   h1 strong{font-weight:700;color:var(--verde-claro)}
-  .sub{color:var(--muted);max-width:560px;margin:12px auto 0;font-size:1.05rem}
+  .sub{color:var(--muted);max-width:580px;margin:12px auto 0;font-size:1.06rem}
   .baixar{text-align:center;margin:30px 0 10px}
   .botao{
-    display:inline-block;background:linear-gradient(180deg,#1a9c1a,var(--verde));
-    color:#fff;text-decoration:none;font-size:1.25rem;font-weight:600;
-    padding:16px 42px;border-radius:6px;
+    display:inline-flex;align-items:center;justify-content:center;min-height:58px;
+    background:linear-gradient(180deg,#1a9c1a,var(--verde));
+    color:#fff;text-decoration:none;font-size:1.28rem;font-weight:700;
+    padding:16px 44px;border-radius:6px;
     box-shadow:0 8px 22px rgba(16,124,16,.45), inset 0 1px 0 rgba(255,255,255,.35);
   }
-  .botao:hover,.botao:focus{background:linear-gradient(180deg,#22b422,#128a12)}
-  .meta{color:var(--muted);font-size:.95rem;margin-top:12px}
+  .botao:hover{background:linear-gradient(180deg,#22b422,#128a12)}
+  .meta{color:var(--muted);font-size:.97rem;margin-top:13px}
+  a:focus-visible,button:focus-visible,summary:focus-visible{
+    outline:3px solid var(--foco);outline-offset:3px;
+  }
   section{
     background:linear-gradient(180deg,var(--painel2),var(--painel));
     border:1px solid var(--borda);border-radius:8px;
     padding:22px 24px;margin-top:18px;
   }
-  h2{font-size:1.25rem;font-weight:600;color:var(--verde-claro);margin-bottom:12px}
+  h2{font-size:1.28rem;line-height:1.3;font-weight:650;color:var(--verde-claro);margin-bottom:12px}
   ul{list-style:none}
-  ul li{padding:7px 0 7px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
+  ul li{padding:8px 0 8px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.07)}
   ul li:last-child{border-bottom:none}
   ul li::before{
-    content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:2px;
+    content:"";position:absolute;left:2px;top:18px;width:8px;height:8px;border-radius:2px;
     background:var(--verde-claro);
   }
   ol{margin-left:22px}
-  ol li{padding:5px 0}
+  ol li{padding:6px 0}
+  details{border-bottom:1px solid rgba(255,255,255,.07)}
+  details:last-child{border-bottom:none}
+  summary{
+    cursor:pointer;font-weight:600;padding:13px 4px;min-height:48px;
+    display:flex;align-items:center;
+  }
+  summary:hover{color:var(--verde-claro)}
+  details p{color:var(--muted);padding:0 4px 14px}
+  details p strong{color:var(--texto)}
   .pix{
-    display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:12px;
   }
   .chave{
-    flex:1 1 280px;background:#0d120d;border:1px solid var(--borda);border-radius:6px;
+    flex:1 1 280px;display:flex;align-items:center;background:#0d120d;
+    border:1px solid var(--borda);border-radius:6px;
     padding:11px 14px;font-family:Consolas,Menlo,monospace;font-size:.92rem;
-    word-break:break-all;color:#d8e8d8;
+    word-break:break-all;color:#e2f0e2;
   }
   .copiar{
     background:var(--verde);color:#fff;border:none;border-radius:6px;cursor:pointer;
-    font-size:1rem;font-weight:600;padding:12px 22px;font-family:inherit;
+    font-size:1rem;font-weight:650;padding:12px 22px;font-family:inherit;min-height:48px;
   }
-  .copiar:hover,.copiar:focus{background:#128a12}
+  .copiar:hover{background:#128a12}
+  .status-copia{min-height:1.5em;color:var(--verde-claro);font-size:.95rem;margin-top:8px}
   footer{
-    text-align:center;color:var(--muted);font-size:.9rem;margin-top:30px;line-height:1.7;
+    text-align:center;color:var(--muted);font-size:.92rem;margin-top:30px;line-height:1.7;
   }
   footer a{color:var(--verde-claro)}
-  .visitas{margin-top:8px}
-  .visitas img{vertical-align:middle;height:20px}
+  .visitas{margin-top:8px;min-height:20px}
+  .visitas img{vertical-align:middle;height:20px;width:auto}
   @media (max-width:520px){
-    h1{font-size:1.9rem}
-    .botao{display:block;padding:16px 12px}
+    .wrap{padding:20px 14px 36px}
+    header{padding-top:18px}
+    h1{font-size:1.95rem}
+    .sub{font-size:1rem}
+    .botao{display:flex;width:100%;padding:16px 12px}
     section{padding:18px}
+    .copiar{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
@@ -102,18 +141,19 @@
     <p class="sub">Organize sua coleção de jogos de Xbox 360 no celular: 7.527 jogos no catálogo, busca que corrige erro de digitação, recomendações, sinopses e pacote de capas para Aurora.</p>
   </header>
 
+  <main>
   <div class="baixar">
-    <a class="botao" href="https://github.com/360collection0-app/360-biblioteca-X/releases/download/v1.5.1/colecao-360-v1.5.1.apk">Baixar o app (APK)</a>
+    <a class="botao" href="https://github.com/360collection0-app/360-biblioteca-X/releases/download/v1.5.1/colecao-360-v1.5.1.apk" aria-label="Baixar o aplicativo Coleção 360, versão 1.5.1, arquivo APK de cerca de 84 MB">Baixar o app (APK)</a>
     <p class="meta">Versão 1.5.1 · cerca de 84 MB · Android 9 ou mais novo · grátis, sem login obrigatório</p>
   </div>
 
-  <section>
-    <h2>Novidades da versão 1.5.1</h2>
+  <section aria-labelledby="novidades">
+    <h2 id="novidades">Novidades da versão 1.5.1</h2>
     <p>As capas de mais de 6.800 jogos agora vêm dentro do aplicativo e aparecem na hora, sem esperar baixar — inclusive sem internet. É por isso que o tamanho do app aumentou: a biblioteca de capas vai junto com ele.</p>
   </section>
 
-  <section>
-    <h2>O que o app faz</h2>
+  <section aria-labelledby="o-que-faz">
+    <h2 id="o-que-faz">O que o app faz</h2>
     <ul>
       <li>Catálogo com 7.527 jogos de Xbox 360, incluindo ports e homebrews</li>
       <li>Busca inteligente, com correção automática de erros de digitação</li>
@@ -126,8 +166,8 @@
     </ul>
   </section>
 
-  <section>
-    <h2>Como instalar</h2>
+  <section aria-labelledby="como-instalar">
+    <h2 id="como-instalar">Como instalar</h2>
     <ol>
       <li>Baixe o arquivo pelo botão acima.</li>
       <li>Abra o arquivo no celular e permita a instalação.</li>
@@ -136,30 +176,61 @@
     </ol>
   </section>
 
-  <section>
-    <h2>Apoio opcional</h2>
+  <section aria-labelledby="perguntas">
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <details>
+      <summary>É grátis mesmo?</summary>
+      <p>Sim. O app é gratuito e nenhuma função fica bloqueada. O apoio via Pix, mais abaixo, é opcional.</p>
+    </details>
+    <details>
+      <summary>Precisa de login?</summary>
+      <p>Não. Você pode montar sua coleção sem conta nenhuma, e os dados ficam salvos no seu celular. A conexão com a conta Xbox é opcional, só para quem quer importar os jogos e o gamerscore automaticamente.</p>
+    </details>
+    <details>
+      <summary>Por que o app tem cerca de 84 MB?</summary>
+      <p>Porque as capas de mais de 6.800 jogos vêm dentro do aplicativo. Assim elas aparecem na hora, sem esperar baixar uma por uma — e funcionam até sem internet.</p>
+    </details>
+    <details>
+      <summary>O Android mostrou um aviso do Play Protect. E agora?</summary>
+      <p>Esse aviso aparece em aplicativos instalados fora da Play Store. Para continuar, toque em <strong>“Instalar sem análise”</strong>. Baixe sempre pelo botão desta página, que aponta para a Release oficial do projeto no GitHub.</p>
+    </details>
+    <details>
+      <summary>Funciona em quais celulares?</summary>
+      <p>Em aparelhos com <strong>Android 9 ou mais novo</strong>. Quem já tem uma versão anterior pode instalar por cima, sem perder a coleção.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="apoio">
+    <h2 id="apoio">Apoio opcional</h2>
     <p>O app é gratuito e nenhuma função fica bloqueada para quem não apoia. Se ele te ajudou e você quiser fortalecer o projeto, qualquer valor via Pix é bem-vindo:</p>
     <div class="pix">
       <span class="chave" id="chave-pix">3558592a-f37e-4af5-b19a-79a5c0443a5f</span>
       <button class="copiar" type="button" id="btn-copiar">Copiar chave Pix</button>
     </div>
+    <p class="status-copia" id="status-copia" role="status" aria-live="polite"></p>
   </section>
+  </main>
 
   <footer>
     <p>Aplicativo não-oficial, feito por fã, sem ligação com a Microsoft ou com o Xbox.</p>
     <p><a href="https://github.com/360collection0-app/360-biblioteca-X">Repositório e código-fonte no GitHub</a></p>
-    <p class="visitas"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2F360collection0-app.github.io%2F360-biblioteca-X%2F&amp;label=Visitas&amp;labelColor=%23334033&amp;countColor=%23107c10&amp;style=flat&amp;labelStyle=lower" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></p>
+    <p class="visitas"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2F360collection0-app.github.io%2F360-biblioteca-X%2F&amp;label=Visitas&amp;labelColor=%23334033&amp;countColor=%23107c10&amp;style=flat&amp;labelStyle=lower" alt="Contador de visitas desta página" height="20" loading="lazy" onerror="this.parentNode.style.display='none'"></p>
   </footer>
 
 </div>
 <script>
   (function () {
     var botao = document.getElementById('btn-copiar');
+    var status = document.getElementById('status-copia');
     var chave = document.getElementById('chave-pix').textContent.trim();
     botao.addEventListener('click', function () {
       function ok() {
         botao.textContent = 'Chave copiada';
-        setTimeout(function () { botao.textContent = 'Copiar chave Pix'; }, 2500);
+        status.textContent = 'Chave Pix copiada.';
+        setTimeout(function () {
+          botao.textContent = 'Copiar chave Pix';
+          status.textContent = '';
+        }, 2500);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(chave).then(ok, function () { fallback(); });
