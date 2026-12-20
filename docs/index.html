@@ -112,6 +112,13 @@
   }
   .copiar:hover{background:#128a12}
   .status-copia{min-height:1.5em;color:var(--verde-claro);font-size:.95rem;margin-top:8px}
+  .compartilhar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .compartilhar a,.compartilhar button{
+    flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    background:#0d120d;color:var(--texto);border:1px solid var(--borda);border-radius:6px;
+    text-decoration:none;font-size:1rem;font-weight:650;padding:12px 16px;font-family:inherit;cursor:pointer;
+  }
+  .compartilhar a:hover,.compartilhar button:hover{border-color:var(--verde-claro);color:var(--verde-claro)}
   footer{
     text-align:center;color:var(--muted);font-size:.92rem;margin-top:30px;line-height:1.7;
   }
@@ -143,8 +150,9 @@
 
   <main>
   <div class="baixar">
-    <a class="botao" href="https://github.com/360collection0-app/360-biblioteca-X/releases/download/v1.5.1/colecao-360-v1.5.1.apk" aria-label="Baixar o aplicativo Coleção 360, versão 1.5.1, arquivo APK de cerca de 84 MB">Baixar o app (APK)</a>
+    <a class="botao" href="https://seulink.net/Biblioteca3600" aria-label="Baixar o aplicativo Coleção 360, versão 1.5.1, arquivo APK de cerca de 84 MB">Baixar o app (APK)</a>
     <p class="meta">Versão 1.5.1 · cerca de 84 MB · Android 9 ou mais novo · grátis, sem login obrigatório</p>
+    <p class="meta">O download passa por uma telinha rápida de anúncio que ajuda a manter o app gratuito. Toque em Continue para chegar ao arquivo.</p>
   </div>
 
   <section aria-labelledby="novidades">
@@ -169,8 +177,8 @@
   <section aria-labelledby="como-instalar">
     <h2 id="como-instalar">Como instalar</h2>
     <ol>
-      <li>Baixe o arquivo pelo botão acima.</li>
-      <li>Abra o arquivo no celular e permita a instalação.</li>
+      <li>Toque no botão acima e, na telinha de anúncio, toque em <strong>Continue</strong> para chegar ao download.</li>
+      <li>Abra o arquivo baixado no celular e permita a instalação.</li>
       <li>Se o Android mostrar o aviso do Google Play Protect, toque em <strong>“Instalar sem análise”</strong>. Esse aviso é comum em aplicativos distribuídos fora da Play Store.</li>
       <li>Quem já usa instala por cima da versão anterior, sem perder a coleção.</li>
     </ol>
@@ -192,7 +200,7 @@
     </details>
     <details>
       <summary>O Android mostrou um aviso do Play Protect. E agora?</summary>
-      <p>Esse aviso aparece em aplicativos instalados fora da Play Store. Para continuar, toque em <strong>“Instalar sem análise”</strong>. Baixe sempre pelo botão desta página, que aponta para a Release oficial do projeto no GitHub.</p>
+      <p>Esse aviso aparece em aplicativos instalados fora da Play Store. Para continuar, toque em <strong>“Instalar sem análise”</strong>. Baixe sempre pelo botão desta página, que leva ao arquivo oficial do projeto depois da telinha de anúncio.</p>
     </details>
     <details>
       <summary>Funciona em quais celulares?</summary>
@@ -208,6 +216,17 @@
       <button class="copiar" type="button" id="btn-copiar">Copiar chave Pix</button>
     </div>
     <p class="status-copia" id="status-copia" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="compartilhe">
+    <h2 id="compartilhe">Compartilhe com quem curte Xbox 360</h2>
+    <p>Conhece alguém que ainda tem o 360 ligado em casa? Manda o Coleção 360 pra essa pessoa — é grátis e ajuda o projeto a chegar em mais colecionadores.</p>
+    <div class="compartilhar">
+      <a href="https://wa.me/?text=Achei%20um%20app%20feito%20por%20f%C3%A3%20pra%20organizar%20a%20cole%C3%A7%C3%A3o%20de%20Xbox%20360%20no%20celular%2C%20com%20capa%20de%20tudo%20aparecendo%20na%20hora%20e%20gr%C3%A1tis%3A%20https%3A//360collection0-app.github.io/360-biblioteca-X/" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/share/url?url=https%3A//360collection0-app.github.io/360-biblioteca-X/&text=Achei%20um%20app%20feito%20por%20f%C3%A3%20pra%20organizar%20a%20cole%C3%A7%C3%A3o%20de%20Xbox%20360%20no%20celular%2C%20com%20capa%20de%20tudo%20aparecendo%20na%20hora%20e%20gr%C3%A1tis%3A" target="_blank" rel="noopener">Telegram</a>
+      <button type="button" id="btn-copiar-link">Copiar link</button>
+    </div>
+    <p class="status-copia" id="status-link" role="status" aria-live="polite"></p>
   </section>
   </main>
 
@@ -248,6 +267,34 @@
         document.body.removeChild(ta);
       }
     });
+    var btnLink = document.getElementById('btn-copiar-link');
+    var statusLink = document.getElementById('status-link');
+    if (btnLink) {
+      btnLink.addEventListener('click', function () {
+        var url = 'https://360collection0-app.github.io/360-biblioteca-X/';
+        function okLink() {
+          btnLink.textContent = 'Link copiado';
+          statusLink.textContent = 'Link do site copiado.';
+          setTimeout(function () {
+            btnLink.textContent = 'Copiar link';
+            statusLink.textContent = '';
+          }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(okLink, function () { fallbackLink(); });
+        } else { fallbackLink(); }
+        function fallbackLink() {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); okLink(); } catch (e) { /* sem suporte */ }
+          document.body.removeChild(ta);
+        }
+      });
+    }
   })();
 </script>
 </body>
