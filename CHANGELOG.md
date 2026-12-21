@@ -3,6 +3,30 @@
 Todas as versões instalam por cima da anterior sem apagar sua coleção.
 Android 9 ou mais novo.
 
+## v1.7 — agora com Xbox clássico
+
+- **Aba do Xbox clássico**: catálogo com 1.067 jogos do Xbox original,
+  busca que entende erro de digitação e coleção própria (tenho, jogando,
+  zerado, quero), separada das coleções de Xbox 360 e de PS2. Na aba do
+  clássico o app muda para verde escuro e preto, no clima do console
+  original, e 400 capas já vêm dentro do app, aparecendo na hora
+- **Aba Descobrir no Xbox clássico**: clássicos, joias escondidas, tiro,
+  RPG, corrida, luta, plataforma, terror e mais, para montar a coleção
+  rápido
+- **20 ports para Aurora**: a seção de capas e fundos de ports ganhou 14
+  jogos novos — Cuphead, Celeste, Undertale, Balatro, Slay the Spire 2,
+  The Binding of Isaac: Rebirth, Sonic Mania, Five Nights at Freddy's 1,
+  2, 3, 4 e Sister Location, Bendy and the Ink Machine e Baldi's Basics —
+  somando 20 com os 6 que já existiam
+- **Embaralhar corrigido**: o botão virou "Mostrar outros" e cada toque
+  traz uma seleção nova, sem repetir a anterior
+- **Capas corrigidas**: 78 capas de PS2 que estavam no app mas não
+  abriam voltaram a aparecer, e jogos que vêm junto ao conectar a conta
+  Xbox, como Asphalt 8 e Bleach: Brave Souls, ganharam capa
+- **Roleta, imagem da coleção e backup** agora incluem também o Xbox
+  clássico, e a **versão para PC** ganhou a aba do clássico e os ports
+  novos
+
 ## v1.6 — agora com PS2
 
 - **Aba de PS2**: catálogo com 4.757 jogos, busca que entende erro de

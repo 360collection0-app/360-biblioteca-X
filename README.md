@@ -1,15 +1,15 @@
 # Coleção 360
 
-Organize suas coleções de jogos de Xbox 360 e PlayStation 2 no celular,
+Organize suas coleções de jogos de Xbox 360, PlayStation 2 e Xbox clássico no celular,
 com capas, recomendações, sinopses e ajuda para quem usa Aurora. Também
 tem versão para PC, direto no navegador.
 
-**Versão atual: 1.6** (cerca de 79 MB, Android 9 ou mais novo)
+**Versão atual: 1.7** (cerca de 85 MB, Android 9 ou mais novo)
 
 ## O que é
 
 O **Coleção 360** é um aplicativo Android gratuito para organizar os
-jogos de Xbox 360 e de PlayStation 2 que você tem, está jogando, já
+jogos de Xbox 360, de PlayStation 2 e do Xbox clássico que você tem, está jogando, já
 zerou ou quer ter, com as coleções de cada console separadas. Ele foi
 feito pensando em quem curte o 360 até hoje, inclusive quem usa a
 dashboard Aurora e vive esbarrando em jogo sem capa — e, agora, também
@@ -28,6 +28,11 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
   app muda para azul e preto, no clima PlayStation; no Xbox continua
   verde. A aba **Descobrir** do PS2 traz clássicos, joias escondidas,
   RPG, terror, corrida, luta e mais
+- **Aba do Xbox clássico** (novo na v1.7): catálogo com 1.067 jogos do
+  Xbox original, coleção própria e tema verde escuro e preto, no clima
+  do console de 2001. A aba **Descobrir** do clássico traz clássicos,
+  joias escondidas, tiro, RPG, corrida, luta e mais, e 400 capas já vêm
+  dentro do app
 - **Capas já dentro do app**: as capas de 6.448 jogos de Xbox 360 e as
   dos jogos de PS2 mais populares vêm embutidas e aparecem na hora, sem
   esperar baixar; as demais são buscadas automaticamente, com cache
@@ -35,9 +40,12 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
   versão anterior, mesmo com a aba de PS2
 - **Pacote para Aurora**: jogo sem capa no console? Baixe o pacote
   pronto no celular, copie para o pendrive e importe na Aurora. Dá para
-  fazer de vários jogos de uma vez. Inclui capas e fundos de ports:
+  fazer de vários jogos de uma vez. Inclui capas e fundos de 20 ports:
   Gorilla Tag, Hollow Knight, God of War: Ghost of Sparta, Street
-  Chaves II, Pokémon Stadium e Stardew Valley
+  Chaves II, Pokémon Stadium, Stardew Valley, Cuphead, Celeste,
+  Undertale, Balatro, Slay the Spire 2, The Binding of Isaac: Rebirth,
+  Sonic Mania, Five Nights at Freddy's 1, 2, 3, 4 e Sister Location,
+  Bendy and the Ink Machine e Baldi's Basics
 - **Recomendações de acordo com sua coleção**, variadas e sem repetir
   franquia, incluindo uma parte de "diferente pra variar", com joias
   escondidas fora do óbvio
@@ -50,7 +58,7 @@ salva no seu próprio celular**. Cada pessoa que instala tem a lista dela.
 - **Começo guiado** para quem abre o app pela primeira vez: conectar a
   conta, montar a coleção ou resolver capa na Aurora, em poucos toques
 - **"O que jogar hoje?"**: roleta para atacar o backlog, sorteando
-  também os jogos de PS2 que você ainda não zerou
+  também os jogos de PS2 e do Xbox clássico que você ainda não zerou
 - **Imagem da coleção**: gere uma imagem com seus jogos para
   compartilhar no grupo ou no Instagram
 - **Versão para PC**: abre direto no navegador, sem instalar nada, em
@@ -134,9 +142,9 @@ Este é um projeto de fã, feito pela comunidade e para a comunidade:
   baixado sob demanda
 - **Dados dos jogos**: base pública x360db e
   [Wikidata](https://www.wikidata.org) (CC0)
-- **Catálogo e capas de PS2**: títulos e capas do repositório público
-  libretro-thumbnails (Sony - PlayStation 2), anos da Wikipédia e
-  gêneros do Wikidata
+- **Catálogo e capas de PS2 e do Xbox clássico**: títulos e capas do
+  repositório público libretro-thumbnails (Sony - PlayStation 2 e
+  Microsoft - Xbox), anos da Wikipédia e gêneros do Wikidata
 - **Sinopses**: [Wikipédia](https://pt.wikipedia.org) (CC BY-SA), com
   crédito exibido no app
 - **Conta Xbox**: [OpenXBL](https://xbl.io), serviço não-oficial de
