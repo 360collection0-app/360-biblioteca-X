@@ -34,7 +34,7 @@ check("versao >= 1.5.1 (capas embutidas seguem)",
   /android:versionCode="(8|9|[1-9][0-9]+)"/.test(manifest));
 check("chave Pix nova presente, antiga ausente",
   html.includes("3558592a-f37e-4af5-b19a-79a5c0443a5f") &&
-  !/@gmail\.com/i.test(html));
+  !/[@](gmail|hotmail|outlook)[.]com/i.test(html));
 
 // ---- comportamento ----
 function makeEl() {

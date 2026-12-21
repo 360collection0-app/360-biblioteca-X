@@ -13,9 +13,8 @@ function check(name, cond, extra) {
   if (!cond) fails++;
 }
 
-check("versao 1.6 code 9",
-  manifest.includes('android:versionCode="9"') &&
-  manifest.includes('android:versionName="1.6"'));
+check("versao >= 1.6 (recursos da 1.6 seguem)",
+  /android:versionCode="(9|[1-9][0-9]+)"/.test(manifest));
 check("chave Pix atual presente", html.includes("3558592a-f37e-4af5-b19a-79a5c0443a5f"));
 check("sem promessa de beta", !/beta antecipada/i.test(html));
 
@@ -37,7 +36,7 @@ check("ports cabem no orcamento", portTotal < 2.5 * 1024 * 1024,
 // catalogo PS2
 const ps2src = fs.readFileSync(path.join(root, "assets/ps2.js"), "utf8");
 check("ps2.js sem link de download de jogo",
-  !/site-pirata|download.*\.iso|\.iso\b/i.test(ps2src));
+  !/site-de-download|download.*\.iso|\.iso\b/i.test(ps2src));
 
 // capas PS2 embutidas (populares)
 const ps2coversDir = path.join(root, "assets/ps2covers");
@@ -195,7 +194,7 @@ check("contagem por genero PS2", Object.keys(gc).length >= 8 &&
   JSON.stringify(gc));
 
 // ports definidos
-check("6 ports definidos", A.PORT_ART.length === 6 &&
+check("ports definidos (6 da 1.6 + lote 1)", A.PORT_ART.length >= 6 &&
   A.PORT_ART.some(p => p.slug === "stardew-valley"));
 
 console.log(fails ? ("\n" + fails + " FALHA(S)") : "\nTodos os testes passaram");

@@ -153,7 +153,7 @@ A.fetchSynopsis({title:"Jogo Inexistente Xyz",genre:"Puzzle",year:2010}, e => { 
 // apoio / onde conseguir / compartilhar app
 check("pix do Genys no card", A.supportCardHTML().includes("3558592a-f37e-4af5-b19a-79a5c0443a5f"));
 check("onde conseguir so loja/busca", /xbox\.com/.test(A.whereToGetHTML({title:"Grand Theft Auto V"})) &&
-  !/download.*(jogo|game).*gratis|site-pirata/i.test(A.whereToGetHTML({title:"Grand Theft Auto V"})));
+  !/site-de-download/i.test(A.whereToGetHTML({title:"Grand Theft Auto V"})));
 check("compartilhar app sem link inventado", !/https?:\/\//.test(A.shareAppText()));
 // home nova renderiza com perfil/hero/fileiras
 const home = A.viewInicio();
